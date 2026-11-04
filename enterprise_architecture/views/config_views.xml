@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ea_layer_list" model="ir.ui.view">
+        <field name="name">ea.layer.list</field>
+        <field name="model">ea.layer</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="sequence" widget="handle"/>
+            <field name="name"/>
+            <field name="background_color"/>
+            <field name="font_color"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_layer_form" model="ir.ui.view">
+        <field name="name">ea.layer.form</field>
+        <field name="model">ea.layer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="background_color" widget="color"/>
+                            <field name="font_color" widget="color"/>
+                        </group>
+                    </group>
+                    <notebook><page string="Components" name="components">
+                        <field name="component_ids" nolabel="1"><list><field name="name"/><field name="sequence"/></list></field>
+                    </page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_component_list" model="ir.ui.view">
+        <field name="name">ea.component.list</field>
+        <field name="model">ea.component</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="sequence" widget="handle"/>
+            <field name="name"/>
+            <field name="layer_id"/>
+            <field name="data_model_id"/>
+            <field name="component_type_ids_number"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_component_form" model="ir.ui.view">
+        <field name="name">ea.component.form</field>
+        <field name="model">ea.component</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="layer_id"/>
+                            <field name="data_model_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="data_model_name"/>
+                            <field name="background_color" widget="color"/>
+                            <field name="font_color" widget="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description"><field name="description" nolabel="1"/></page>
+                        <page string="Component Types" name="types">
+                            <field name="component_type_ids" nolabel="1"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/></list></field>
+                        </page>
+                        <page string="Incoming Relations" name="incoming">
+                            <field name="incoming_rel_ids" nolabel="1"><list><field name="name"/><field name="source_type"/></list></field>
+                        </page>
+                        <page string="Outgoing Relations" name="outgoing">
+                            <field name="outgoing_rel_ids" nolabel="1"><list><field name="name"/><field name="dest_type"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_component_kanban" model="ir.ui.view">
+        <field name="name">ea.component.kanban</field>
+        <field name="model">ea.component</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="layer_id">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bolder"/>
+                        <field name="data_model_name" class="text-muted"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_component_type_list" model="ir.ui.view">
+        <field name="name">ea.component.type.list</field>
+        <field name="model">ea.component.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="sequence" widget="handle"/>
+            <field name="name"/>
+            <field name="component_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_component_relation_list" model="ir.ui.view">
+        <field name="name">ea.component.relation.list</field>
+        <field name="model">ea.component.relation</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="sequence" widget="handle"/>
+            <field name="name"/>
+            <field name="source_type"/>
+            <field name="dest_type"/>
+            <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_type_list" model="ir.ui.view">
+        <field name="name">ea.entity.type.list</field>
+        <field name="model">ea.entity.type</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="name"/>
+            <field name="component_id"/>
+            <field name="data_model_id"/>
+            <field name="sequence_id"/>
+            <field name="entity_ids_number"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_type_form" model="ir.ui.view">
+        <field name="name">ea.entity.type.form</field>
+        <field name="model">ea.entity.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="component_id"/>
+                        </group>
+                        <group>
+                            <field name="data_model_id"/>
+                            <field name="data_model_name"/>
+                            <field name="sequence_id"/>
+                            <field name="entity_ids_number"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_entity_tags_list" model="ir.ui.view">
+        <field name="name">ea.entity.tags.list</field>
+        <field name="model">ea.entity.tags</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="name"/>
+            <field name="color"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_cybersecurity_vendor_list" model="ir.ui.view">
+        <field name="name">ea.cybersecurity.vendor.list</field>
+        <field name="model">ea.cybersecurity.vendor</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_language_list" model="ir.ui.view">
+        <field name="name">ea.entity.application.language.list</field>
+        <field name="model">ea.entity.application.language</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_language_form" model="ir.ui.view">
+        <field name="name">ea.entity.application.language.form</field>
+        <field name="model">ea.entity.application.language</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group><field name="name"/></group>
+                    <field name="version_ids"><list editable="bottom"><field name="name"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_language_version_list" model="ir.ui.view">
+        <field name="name">ea.entity.application.language.version.list</field>
+        <field name="model">ea.entity.application.language.version</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="name"/>
+            <field name="lang_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_framework_list" model="ir.ui.view">
+        <field name="name">ea.entity.application.framework.list</field>
+        <field name="model">ea.entity.application.framework</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_framework_form" model="ir.ui.view">
+        <field name="name">ea.entity.application.framework.form</field>
+        <field name="model">ea.entity.application.framework</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group><field name="name"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_tool_list" model="ir.ui.view">
+        <field name="name">ea.entity.application.tool.list</field>
+        <field name="model">ea.entity.application.tool</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="lang_id"/>
+            <field name="version_id"/>
+            <field name="framework_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_channel_list" model="ir.ui.view">
+        <field name="name">ea.entity.channel.list</field>
+        <field name="model">ea.entity.channel</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="sequence" widget="handle"/>
+            <field name="ref"/>
+            <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_channel_form" model="ir.ui.view">
+        <field name="name">ea.entity.channel.form</field>
+        <field name="model">ea.entity.channel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="ref"/></group>
+                        <group><field name="sequence"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description"><field name="description" nolabel="1"/></page>
+                        <page string="Relations" name="relations">
+                            <separator string="Customers"/><field name="customer_ids" nolabel="1"/>
+                            <separator string="Services"/><field name="service_ids" nolabel="1"/>
+                            <separator string="Step"/><field name="step_ids" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_transition_list" model="ir.ui.view">
+        <field name="name">ea.transition.list</field>
+        <field name="model">ea.transition</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="sequence" widget="handle"/>
+            <field name="name"/>
+            <field name="start_date"/>
+            <field name="end_date"/>
+            <field name="quarter_count"/>
+            <field name="current_transition"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_transition_form" model="ir.ui.view">
+        <field name="name">ea.transition.form</field>
+        <field name="model">ea.transition</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="sequence"/><field name="fold"/></group>
+                        <group><field name="start_date"/><field name="end_date"/><field name="current_transition"/><field name="quarter_count"/></group>
+                    </group>
+                    <notebook><page string="Projects" name="projects"><field name="ea_entity_project_ids" nolabel="1"/></page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_transition_kanban" model="ir.ui.view">
+        <field name="name">ea.transition.kanban</field>
+        <field name="model">ea.transition</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bolder"/>
+                        <div class="text-muted"><field name="start_date"/> → <field name="end_date"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_data_element_list" model="ir.ui.view">
+        <field name="name">ea.entity.data.element.list</field>
+        <field name="model">ea.entity.data.element</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="name"/>
+            <field name="data_element_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_base_list" model="ir.ui.view">
+        <field name="name">ea.entity.base.list</field>
+        <field name="model">ea.entity.base</field>
+        <field name="arch" type="xml">
+            <list>
+            <field name="ref"/>
+            <field name="name"/>
+            <field name="type_id"/>
+            <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_base_form" model="ir.ui.view">
+        <field name="name">ea.entity.base.form</field>
+        <field name="model">ea.entity.base</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group><field name="ref"/><field name="name"/><field name="type_id"/><field name="state"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ea_gap_entity_list" model="ir.ui.view">
+        <field name="name">ea.gap.entity.list</field>
+        <field name="model">ea.gap.entity</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="entity"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_value_chain_activities_list" model="ir.ui.view">
+        <field name="name">ea.entity.value.chain.activities.list</field>
+        <field name="model">ea.entity.value.chain.activities</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="sequence" widget="handle"/>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="activity_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_value_stream_stages_list" model="ir.ui.view">
+        <field name="name">ea.entity.value.stream.stages.list</field>
+        <field name="model">ea.entity.value.stream.stages</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="sequence" widget="handle"/>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="process_group_ids"/>
+            <field name="organization_unit_ids"/>
+            <field name="capabilities_ids"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_journey_gap_list" model="ir.ui.view">
+        <field name="name">ea.entity.journey.gap.list</field>
+        <field name="model">ea.entity.journey.gap</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+            <field name="name"/>
+            <field name="expected_impact"/>
+            <field name="feasibility"/>
+            <field name="priority"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ea_component" model="ir.actions.act_window">
+        <field name="name">Reference Model</field>
+        <field name="res_model">ea.component</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <record id="action_ea_layer" model="ir.actions.act_window">
+        <field name="name">Levels</field>
+        <field name="res_model">ea.layer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_channel" model="ir.actions.act_window">
+        <field name="name">Channels</field>
+        <field name="res_model">ea.entity.channel</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_entity_type" model="ir.actions.act_window">
+        <field name="name">Element Types</field>
+        <field name="res_model">ea.entity.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_vendor" model="ir.actions.act_window">
+        <field name="name">Service Providers</field>
+        <field name="res_model">ea.cybersecurity.vendor</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="action_ea_entity_base" model="ir.actions.act_window">
+        <field name="name">Reference Model Elements</field>
+        <field name="res_model">ea.entity.base</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_component_type" model="ir.actions.act_window">
+        <field name="name">Component Types</field>
+        <field name="res_model">ea.component.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="action_ea_component_relation" model="ir.actions.act_window">
+        <field name="name">Component Relations</field>
+        <field name="res_model">ea.component.relation</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="action_ea_language" model="ir.actions.act_window">
+        <field name="name">Programming Languages</field>
+        <field name="res_model">ea.entity.application.language</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_framework" model="ir.actions.act_window">
+        <field name="name">Development Frameworks</field>
+        <field name="res_model">ea.entity.application.framework</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ea_transition" model="ir.actions.act_window">
+        <field name="name">Transitions</field>
+        <field name="res_model">ea.transition</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <record id="action_ea_tags" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">ea.entity.tags</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="action_ea_documents" model="ir.actions.act_window">
+        <field name="name">Enterprise Architecture Documents</field>
+        <field name="res_model">ir.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('res_model', 'ilike', 'ea.entity')]</field>
+        <field name="context">{'search_default_group_by_model_id': True}</field>
+    </record>
+</odoo>

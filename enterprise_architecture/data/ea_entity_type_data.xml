@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_stakeholder" model="ir.sequence">
+            <field name="name">EA Stakeholder</field>
+            <field name="code">ea.stakeholder</field>
+            <field name="prefix">STAKEH-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_stakeholder" model="ea.entity.type">
+            <field name="name">Stakeholder</field>
+            <field name="component_id" ref="comp_stakeholder"/>
+            <field name="data_model_id" ref="model_ea_entity_stakeholder"/>
+            <field name="sequence_id" ref="seq_stakeholder"/>
+        </record>
+        <record id="seq_driver" model="ir.sequence">
+            <field name="name">EA Driver / Value</field>
+            <field name="code">ea.driver</field>
+            <field name="prefix">DRIVER-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_driver" model="ea.entity.type">
+            <field name="name">Driver / Value</field>
+            <field name="component_id" ref="comp_driver"/>
+            <field name="data_model_id" ref="model_ea_entity_driver"/>
+            <field name="sequence_id" ref="seq_driver"/>
+        </record>
+        <record id="seq_strategy" model="ir.sequence">
+            <field name="name">EA Strategy</field>
+            <field name="code">ea.strategy</field>
+            <field name="prefix">STRATE-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_strategy" model="ea.entity.type">
+            <field name="name">Strategy</field>
+            <field name="component_id" ref="comp_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_strategy"/>
+            <field name="sequence_id" ref="seq_strategy"/>
+        </record>
+        <record id="seq_goal" model="ir.sequence">
+            <field name="name">EA Strategic Goal (2 Levels)</field>
+            <field name="code">ea.goal</field>
+            <field name="prefix">GOAL-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_goal" model="ea.entity.type">
+            <field name="name">Strategic Goal (2 Levels)</field>
+            <field name="component_id" ref="comp_goal"/>
+            <field name="data_model_id" ref="model_ea_entity_strategic_goal"/>
+            <field name="sequence_id" ref="seq_goal"/>
+        </record>
+        <record id="seq_dtgoal" model="ir.sequence">
+            <field name="name">EA Digital Transformation Goals</field>
+            <field name="code">ea.dtgoal</field>
+            <field name="prefix">DTGOAL-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_dtgoal" model="ea.entity.type">
+            <field name="name">Digital Transformation Goals</field>
+            <field name="component_id" ref="comp_dtgoal"/>
+            <field name="data_model_id" ref="model_ea_entity_digital_transformation_goals"/>
+            <field name="sequence_id" ref="seq_dtgoal"/>
+        </record>
+        <record id="seq_objective" model="ir.sequence">
+            <field name="name">EA Objective (3 Levels)</field>
+            <field name="code">ea.objective</field>
+            <field name="prefix">OBJECT-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_objective" model="ea.entity.type">
+            <field name="name">Objective (3 Levels)</field>
+            <field name="component_id" ref="comp_objective"/>
+            <field name="data_model_id" ref="model_ea_entity_ea_objective"/>
+            <field name="sequence_id" ref="seq_objective"/>
+        </record>
+        <record id="seq_pillar" model="ir.sequence">
+            <field name="name">EA Pillars</field>
+            <field name="code">ea.pillar</field>
+            <field name="prefix">PILLAR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_pillar" model="ea.entity.type">
+            <field name="name">Pillars</field>
+            <field name="component_id" ref="comp_pillar"/>
+            <field name="data_model_id" ref="model_ea_entity_pillar"/>
+            <field name="sequence_id" ref="seq_pillar"/>
+        </record>
+        <record id="seq_measure" model="ir.sequence">
+            <field name="name">EA Measure (KPI)</field>
+            <field name="code">ea.measure</field>
+            <field name="prefix">MEASUR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_measure" model="ea.entity.type">
+            <field name="name">Measure (KPI)</field>
+            <field name="component_id" ref="comp_measure"/>
+            <field name="data_model_id" ref="model_ea_entity_measure"/>
+            <field name="sequence_id" ref="seq_measure"/>
+        </record>
+        <record id="seq_principle" model="ir.sequence">
+            <field name="name">EA Policy / Principle</field>
+            <field name="code">ea.principle</field>
+            <field name="prefix">PRINCI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_principle" model="ea.entity.type">
+            <field name="name">Policy / Principle</field>
+            <field name="component_id" ref="comp_principle"/>
+            <field name="data_model_id" ref="model_ea_entity_principle"/>
+            <field name="sequence_id" ref="seq_principle"/>
+        </record>
+        <record id="seq_req_strategy" model="ir.sequence">
+            <field name="name">EA Strategic Requirement</field>
+            <field name="code">ea.req_strategy</field>
+            <field name="prefix">REQSTR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_strategy" model="ea.entity.type">
+            <field name="name">Strategic Requirement</field>
+            <field name="component_id" ref="comp_req_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_strategy"/>
+            <field name="sequence_id" ref="seq_req_strategy"/>
+        </record>
+        <record id="seq_org" model="ir.sequence">
+            <field name="name">EA Organization Unit</field>
+            <field name="code">ea.org</field>
+            <field name="prefix">ORG-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_org" model="ea.entity.type">
+            <field name="name">Organization Unit</field>
+            <field name="component_id" ref="comp_org"/>
+            <field name="data_model_id" ref="model_ea_entity_organization_unit"/>
+            <field name="sequence_id" ref="seq_org"/>
+        </record>
+        <record id="seq_cap" model="ir.sequence">
+            <field name="name">EA Business Capability</field>
+            <field name="code">ea.cap</field>
+            <field name="prefix">CAP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_cap" model="ea.entity.type">
+            <field name="name">Business Capability</field>
+            <field name="component_id" ref="comp_cap"/>
+            <field name="data_model_id" ref="model_ea_entity_business_capability"/>
+            <field name="sequence_id" ref="seq_cap"/>
+        </record>
+        <record id="seq_service" model="ir.sequence">
+            <field name="name">EA Business Service</field>
+            <field name="code">ea.service</field>
+            <field name="prefix">SERVIC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_service" model="ea.entity.type">
+            <field name="name">Business Service</field>
+            <field name="component_id" ref="comp_service"/>
+            <field name="data_model_id" ref="model_ea_entity_business_service"/>
+            <field name="sequence_id" ref="seq_service"/>
+        </record>
+        <record id="seq_process" model="ir.sequence">
+            <field name="name">EA Process</field>
+            <field name="code">ea.process</field>
+            <field name="prefix">PROCES-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_process" model="ea.entity.type">
+            <field name="name">Process</field>
+            <field name="component_id" ref="comp_process"/>
+            <field name="data_model_id" ref="model_ea_entity_process"/>
+            <field name="sequence_id" ref="seq_process"/>
+        </record>
+        <record id="seq_role" model="ir.sequence">
+            <field name="name">EA Role</field>
+            <field name="code">ea.role</field>
+            <field name="prefix">ROLE-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_role" model="ea.entity.type">
+            <field name="name">Role</field>
+            <field name="component_id" ref="comp_role"/>
+            <field name="data_model_id" ref="model_ea_entity_role"/>
+            <field name="sequence_id" ref="seq_role"/>
+        </record>
+        <record id="seq_actor" model="ir.sequence">
+            <field name="name">EA Actor</field>
+            <field name="code">ea.actor</field>
+            <field name="prefix">ACTOR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_actor" model="ea.entity.type">
+            <field name="name">Actor</field>
+            <field name="component_id" ref="comp_actor"/>
+            <field name="data_model_id" ref="model_ea_entity_actor"/>
+            <field name="sequence_id" ref="seq_actor"/>
+        </record>
+        <record id="seq_pgroup" model="ir.sequence">
+            <field name="name">EA Process Group</field>
+            <field name="code">ea.pgroup</field>
+            <field name="prefix">PGROUP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_pgroup" model="ea.entity.type">
+            <field name="name">Process Group</field>
+            <field name="component_id" ref="comp_pgroup"/>
+            <field name="data_model_id" ref="model_ea_entity_process_group"/>
+            <field name="sequence_id" ref="seq_pgroup"/>
+        </record>
+        <record id="seq_product" model="ir.sequence">
+            <field name="name">EA Products</field>
+            <field name="code">ea.product</field>
+            <field name="prefix">PRODUC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_product" model="ea.entity.type">
+            <field name="name">Products</field>
+            <field name="component_id" ref="comp_product"/>
+            <field name="data_model_id" ref="model_ea_entity_product"/>
+            <field name="sequence_id" ref="seq_product"/>
+        </record>
+        <record id="seq_models" model="ir.sequence">
+            <field name="name">EA Models</field>
+            <field name="code">ea.models</field>
+            <field name="prefix">MODELS-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_models" model="ea.entity.type">
+            <field name="name">Models</field>
+            <field name="component_id" ref="comp_models"/>
+            <field name="data_model_id" ref="model_ea_entity_models"/>
+            <field name="sequence_id" ref="seq_models"/>
+        </record>
+        <record id="seq_politics" model="ir.sequence">
+            <field name="name">EA Politics</field>
+            <field name="code">ea.politics</field>
+            <field name="prefix">POLITI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_politics" model="ea.entity.type">
+            <field name="name">Politics</field>
+            <field name="component_id" ref="comp_politics"/>
+            <field name="data_model_id" ref="model_ea_entity_politics"/>
+            <field name="sequence_id" ref="seq_politics"/>
+        </record>
+        <record id="seq_vchain" model="ir.sequence">
+            <field name="name">EA Value Chain</field>
+            <field name="code">ea.vchain</field>
+            <field name="prefix">VCHAIN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_vchain" model="ea.entity.type">
+            <field name="name">Value Chain</field>
+            <field name="component_id" ref="comp_vchain"/>
+            <field name="data_model_id" ref="model_ea_entity_value_chain"/>
+            <field name="sequence_id" ref="seq_vchain"/>
+        </record>
+        <record id="seq_vstream" model="ir.sequence">
+            <field name="name">EA Value Stream</field>
+            <field name="code">ea.vstream</field>
+            <field name="prefix">VSTREA-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_vstream" model="ea.entity.type">
+            <field name="name">Value Stream</field>
+            <field name="component_id" ref="comp_vstream"/>
+            <field name="data_model_id" ref="model_ea_entity_value_stream"/>
+            <field name="sequence_id" ref="seq_vstream"/>
+        </record>
+        <record id="seq_req_business" model="ir.sequence">
+            <field name="name">EA Business Requirement</field>
+            <field name="code">ea.req_business</field>
+            <field name="prefix">REQBUS-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_business" model="ea.entity.type">
+            <field name="name">Business Requirement</field>
+            <field name="component_id" ref="comp_req_business"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_business"/>
+            <field name="sequence_id" ref="seq_req_business"/>
+        </record>
+        <record id="seq_step" model="ir.sequence">
+            <field name="name">EA Step</field>
+            <field name="code">ea.step</field>
+            <field name="prefix">STEP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_step" model="ea.entity.type">
+            <field name="name">Step</field>
+            <field name="component_id" ref="comp_step"/>
+            <field name="data_model_id" ref="model_ea_entity_step"/>
+            <field name="sequence_id" ref="seq_step"/>
+        </record>
+        <record id="seq_stage" model="ir.sequence">
+            <field name="name">EA Stage</field>
+            <field name="code">ea.stage</field>
+            <field name="prefix">STAGE-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_stage" model="ea.entity.type">
+            <field name="name">Stage</field>
+            <field name="component_id" ref="comp_stage"/>
+            <field name="data_model_id" ref="model_ea_entity_stage"/>
+            <field name="sequence_id" ref="seq_stage"/>
+        </record>
+        <record id="seq_journey" model="ir.sequence">
+            <field name="name">EA Beneficiary Journey</field>
+            <field name="code">ea.journey</field>
+            <field name="prefix">JOURNE-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_journey" model="ea.entity.type">
+            <field name="name">Beneficiary Journey</field>
+            <field name="component_id" ref="comp_journey"/>
+            <field name="data_model_id" ref="model_ea_entity_journey"/>
+            <field name="sequence_id" ref="seq_journey"/>
+        </record>
+        <record id="seq_persona" model="ir.sequence">
+            <field name="name">EA Persona</field>
+            <field name="code">ea.persona</field>
+            <field name="prefix">PERSON-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_persona" model="ea.entity.type">
+            <field name="name">Persona</field>
+            <field name="component_id" ref="comp_persona"/>
+            <field name="data_model_id" ref="model_ea_entity_persona"/>
+            <field name="sequence_id" ref="seq_persona"/>
+        </record>
+        <record id="seq_customer" model="ir.sequence">
+            <field name="name">EA Beneficiary</field>
+            <field name="code">ea.customer</field>
+            <field name="prefix">CUSTOM-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_customer" model="ea.entity.type">
+            <field name="name">Beneficiary</field>
+            <field name="component_id" ref="comp_customer"/>
+            <field name="data_model_id" ref="model_ea_entity_customer"/>
+            <field name="sequence_id" ref="seq_customer"/>
+        </record>
+        <record id="seq_req_bx" model="ir.sequence">
+            <field name="name">EA Beneficiary Experience Requirement</field>
+            <field name="code">ea.req_bx</field>
+            <field name="prefix">REQBX-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_bx" model="ea.entity.type">
+            <field name="name">Beneficiary Experience Requirement</field>
+            <field name="component_id" ref="comp_req_bx"/>
+            <field name="data_model_id" ref="model_ea_entity_beneficiary_experience_requirements"/>
+            <field name="sequence_id" ref="seq_req_bx"/>
+        </record>
+        <record id="seq_app" model="ir.sequence">
+            <field name="name">EA Application (IS) (2 Levels)</field>
+            <field name="code">ea.app</field>
+            <field name="prefix">APP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_app" model="ea.entity.type">
+            <field name="name">Application (IS) (2 Levels)</field>
+            <field name="component_id" ref="comp_app"/>
+            <field name="data_model_id" ref="model_ea_entity_application"/>
+            <field name="sequence_id" ref="seq_app"/>
+        </record>
+        <record id="seq_app_ui" model="ir.sequence">
+            <field name="name">EA Application User Interface</field>
+            <field name="code">ea.app_ui</field>
+            <field name="prefix">APPUI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_app_ui" model="ea.entity.type">
+            <field name="name">Application User Interface</field>
+            <field name="component_id" ref="comp_app_ui"/>
+            <field name="data_model_id" ref="model_ea_entity_application_ui"/>
+            <field name="sequence_id" ref="seq_app_ui"/>
+        </record>
+        <record id="seq_app_comp" model="ir.sequence">
+            <field name="name">EA Application Component</field>
+            <field name="code">ea.app_comp</field>
+            <field name="prefix">APPCOM-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_app_comp" model="ea.entity.type">
+            <field name="name">Application Component</field>
+            <field name="component_id" ref="comp_app_comp"/>
+            <field name="data_model_id" ref="model_ea_entity_application_component"/>
+            <field name="sequence_id" ref="seq_app_comp"/>
+        </record>
+        <record id="seq_tii" model="ir.sequence">
+            <field name="name">EA Technical Integration Interface</field>
+            <field name="code">ea.tii</field>
+            <field name="prefix">TII-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_tii" model="ea.entity.type">
+            <field name="name">Technical Integration Interface</field>
+            <field name="component_id" ref="comp_tii"/>
+            <field name="data_model_id" ref="model_ea_entity_technical_integration_interface"/>
+            <field name="sequence_id" ref="seq_tii"/>
+        </record>
+        <record id="seq_req_app" model="ir.sequence">
+            <field name="name">EA Application Requirement</field>
+            <field name="code">ea.req_app</field>
+            <field name="prefix">REQAPP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_app" model="ea.entity.type">
+            <field name="name">Application Requirement</field>
+            <field name="component_id" ref="comp_req_app"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_application"/>
+            <field name="sequence_id" ref="seq_req_app"/>
+        </record>
+        <record id="seq_dentity" model="ir.sequence">
+            <field name="name">EA Data Entity</field>
+            <field name="code">ea.dentity</field>
+            <field name="prefix">DENTIT-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_dentity" model="ea.entity.type">
+            <field name="name">Data Entity</field>
+            <field name="component_id" ref="comp_dentity"/>
+            <field name="data_model_id" ref="model_ea_entity_data_entity"/>
+            <field name="sequence_id" ref="seq_dentity"/>
+        </record>
+        <record id="seq_vault" model="ir.sequence">
+            <field name="name">EA Data Vault</field>
+            <field name="code">ea.vault</field>
+            <field name="prefix">VAULT-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_vault" model="ea.entity.type">
+            <field name="name">Data Vault</field>
+            <field name="component_id" ref="comp_vault"/>
+            <field name="data_model_id" ref="model_ea_entity_data_vault"/>
+            <field name="sequence_id" ref="seq_vault"/>
+        </record>
+        <record id="seq_dattr" model="ir.sequence">
+            <field name="name">EA Data Attribute</field>
+            <field name="code">ea.dattr</field>
+            <field name="prefix">DATTR-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_dattr" model="ea.entity.type">
+            <field name="name">Data Attribute</field>
+            <field name="component_id" ref="comp_dattr"/>
+            <field name="data_model_id" ref="model_ea_entity_data_attribute"/>
+            <field name="sequence_id" ref="seq_dattr"/>
+        </record>
+        <record id="seq_req_data" model="ir.sequence">
+            <field name="name">EA Data Requirement</field>
+            <field name="code">ea.req_data</field>
+            <field name="prefix">REQDAT-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_data" model="ea.entity.type">
+            <field name="name">Data Requirement</field>
+            <field name="component_id" ref="comp_req_data"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_data"/>
+            <field name="sequence_id" ref="seq_req_data"/>
+        </record>
+        <record id="seq_tservice" model="ir.sequence">
+            <field name="name">EA Technology Service (2 Levels)</field>
+            <field name="code">ea.tservice</field>
+            <field name="prefix">TSERVI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_tservice" model="ea.entity.type">
+            <field name="name">Technology Service (2 Levels)</field>
+            <field name="component_id" ref="comp_tservice"/>
+            <field name="data_model_id" ref="model_ea_entity_technology_service"/>
+            <field name="sequence_id" ref="seq_tservice"/>
+        </record>
+        <record id="seq_tcomp" model="ir.sequence">
+            <field name="name">EA Technology Component</field>
+            <field name="code">ea.tcomp</field>
+            <field name="prefix">TCOMP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_tcomp" model="ea.entity.type">
+            <field name="name">Technology Component</field>
+            <field name="component_id" ref="comp_tcomp"/>
+            <field name="data_model_id" ref="model_ea_entity_technology_component"/>
+            <field name="sequence_id" ref="seq_tcomp"/>
+        </record>
+        <record id="seq_hardware" model="ir.sequence">
+            <field name="name">EA Hardware</field>
+            <field name="code">ea.hardware</field>
+            <field name="prefix">HARDWA-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_hardware" model="ea.entity.type">
+            <field name="name">Hardware</field>
+            <field name="component_id" ref="comp_hardware"/>
+            <field name="data_model_id" ref="model_ea_entity_hardware"/>
+            <field name="sequence_id" ref="seq_hardware"/>
+        </record>
+        <record id="seq_software" model="ir.sequence">
+            <field name="name">EA Software</field>
+            <field name="code">ea.software</field>
+            <field name="prefix">SOFTWA-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_software" model="ea.entity.type">
+            <field name="name">Software</field>
+            <field name="component_id" ref="comp_software"/>
+            <field name="data_model_id" ref="model_ea_entity_software"/>
+            <field name="sequence_id" ref="seq_software"/>
+        </record>
+        <record id="seq_req_tech" model="ir.sequence">
+            <field name="name">EA Technology Requirement</field>
+            <field name="code">ea.req_tech</field>
+            <field name="prefix">REQTEC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_tech" model="ea.entity.type">
+            <field name="name">Technology Requirement</field>
+            <field name="component_id" ref="comp_req_tech"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_technology"/>
+            <field name="sequence_id" ref="seq_req_tech"/>
+        </record>
+        <record id="seq_sec_hw" model="ir.sequence">
+            <field name="name">EA Security Hardware</field>
+            <field name="code">ea.sec_hw</field>
+            <field name="prefix">SECHW-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_sec_hw" model="ea.entity.type">
+            <field name="name">Security Hardware</field>
+            <field name="component_id" ref="comp_sec_hw"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_apparatus"/>
+            <field name="sequence_id" ref="seq_sec_hw"/>
+        </record>
+        <record id="seq_sec_sw" model="ir.sequence">
+            <field name="name">EA Security Software</field>
+            <field name="code">ea.sec_sw</field>
+            <field name="prefix">SECSW-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_sec_sw" model="ea.entity.type">
+            <field name="name">Security Software</field>
+            <field name="component_id" ref="comp_sec_sw"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_software"/>
+            <field name="sequence_id" ref="seq_sec_sw"/>
+        </record>
+        <record id="seq_sec_svc" model="ir.sequence">
+            <field name="name">EA Security Service</field>
+            <field name="code">ea.sec_svc</field>
+            <field name="prefix">SECSVC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_sec_svc" model="ea.entity.type">
+            <field name="name">Security Service</field>
+            <field name="component_id" ref="comp_sec_svc"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_service"/>
+            <field name="sequence_id" ref="seq_sec_svc"/>
+        </record>
+        <record id="seq_req_sec" model="ir.sequence">
+            <field name="name">EA Cybersecurity Structure Requirement</field>
+            <field name="code">ea.req_sec</field>
+            <field name="prefix">REQSEC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_req_sec" model="ea.entity.type">
+            <field name="name">Cybersecurity Structure Requirement</field>
+            <field name="component_id" ref="comp_req_sec"/>
+            <field name="data_model_id" ref="model_ea_entity_cybersecurity_structure_requirements"/>
+            <field name="sequence_id" ref="seq_req_sec"/>
+        </record>
+        <record id="seq_gap" model="ir.sequence">
+            <field name="name">EA Gap</field>
+            <field name="code">ea.gap</field>
+            <field name="prefix">GAP-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_gap" model="ea.entity.type">
+            <field name="name">Gap</field>
+            <field name="component_id" ref="comp_gap"/>
+            <field name="data_model_id" ref="model_ea_entity_gap"/>
+            <field name="sequence_id" ref="seq_gap"/>
+        </record>
+        <record id="seq_wpackage" model="ir.sequence">
+            <field name="name">EA Work Package</field>
+            <field name="code">ea.wpackage</field>
+            <field name="prefix">WPACKA-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_wpackage" model="ea.entity.type">
+            <field name="name">Work Package</field>
+            <field name="component_id" ref="comp_wpackage"/>
+            <field name="data_model_id" ref="model_ea_entity_work_package"/>
+            <field name="sequence_id" ref="seq_wpackage"/>
+        </record>
+        <record id="seq_project" model="ir.sequence">
+            <field name="name">EA Project</field>
+            <field name="code">ea.project</field>
+            <field name="prefix">PROJEC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_project" model="ea.entity.type">
+            <field name="name">Project</field>
+            <field name="component_id" ref="comp_project"/>
+            <field name="data_model_id" ref="model_ea_entity_project"/>
+            <field name="sequence_id" ref="seq_project"/>
+        </record>
+        <record id="seq_initiative" model="ir.sequence">
+            <field name="name">EA Initiatives</field>
+            <field name="code">ea.initiative</field>
+            <field name="prefix">INITIA-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="type_initiative" model="ea.entity.type">
+            <field name="name">Initiatives</field>
+            <field name="component_id" ref="comp_initiative"/>
+            <field name="data_model_id" ref="model_ea_entity_initiatives"/>
+            <field name="sequence_id" ref="seq_initiative"/>
+        </record>
+    </data>
+</odoo>

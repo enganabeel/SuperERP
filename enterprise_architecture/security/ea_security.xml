@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_enterprise_architecture" model="ir.module.category">
+        <field name="name">Enterprise Architecture</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="group_ea_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_enterprise_architecture"/>
+    </record>
+    <record id="group_ea_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_enterprise_architecture"/>
+        <field name="implied_ids" eval="[(4, ref('group_ea_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

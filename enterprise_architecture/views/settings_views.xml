@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ea" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.enterprise.architecture</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">50</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Enterprise Architecture" string="Enterprise Architecture" name="enterprise_architecture" groups="enterprise_architecture.group_ea_manager">
+                    <block title="Enterprise Architecture Settings" name="ea_settings_block">
+                        <setting string="EA Development Projects" help="One: a single project is related to the Enterprise Architecture programme. Many: several projects can be related to it.">
+                            <field name="project_ea_related"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_ea_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'enterprise_architecture', 'bin_size': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="comp_stakeholder" model="ea.component">
+            <field name="name">Stakeholder</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_stakeholder"/>
+        </record>
+        <record id="comp_driver" model="ea.component">
+            <field name="name">Driver / Value</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_driver"/>
+        </record>
+        <record id="comp_strategy" model="ea.component">
+            <field name="name">Strategy</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_strategy"/>
+        </record>
+        <record id="comp_goal" model="ea.component">
+            <field name="name">Strategic Goal (2 Levels)</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_strategic_goal"/>
+        </record>
+        <record id="comp_dtgoal" model="ea.component">
+            <field name="name">Digital Transformation Goals</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_digital_transformation_goals"/>
+        </record>
+        <record id="comp_objective" model="ea.component">
+            <field name="name">Objective (3 Levels)</field>
+            <field name="sequence">6</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_ea_objective"/>
+        </record>
+        <record id="comp_pillar" model="ea.component">
+            <field name="name">Pillars</field>
+            <field name="sequence">7</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_pillar"/>
+        </record>
+        <record id="comp_measure" model="ea.component">
+            <field name="name">Measure (KPI)</field>
+            <field name="sequence">8</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_measure"/>
+        </record>
+        <record id="comp_principle" model="ea.component">
+            <field name="name">Policy / Principle</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_global"/>
+            <field name="data_model_id" ref="model_ea_entity_principle"/>
+        </record>
+        <record id="comp_req_strategy" model="ea.component">
+            <field name="name">Strategic Requirement</field>
+            <field name="sequence">9</field>
+            <field name="layer_id" ref="layer_strategy"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_strategy"/>
+        </record>
+        <record id="comp_org" model="ea.component">
+            <field name="name">Organization Unit</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_organization_unit"/>
+        </record>
+        <record id="comp_cap" model="ea.component">
+            <field name="name">Business Capability</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_business_capability"/>
+        </record>
+        <record id="comp_service" model="ea.component">
+            <field name="name">Business Service</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_business_service"/>
+        </record>
+        <record id="comp_process" model="ea.component">
+            <field name="name">Process</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_process"/>
+        </record>
+        <record id="comp_role" model="ea.component">
+            <field name="name">Role</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_role"/>
+        </record>
+        <record id="comp_actor" model="ea.component">
+            <field name="name">Actor</field>
+            <field name="sequence">6</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_actor"/>
+        </record>
+        <record id="comp_pgroup" model="ea.component">
+            <field name="name">Process Group</field>
+            <field name="sequence">7</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_process_group"/>
+        </record>
+        <record id="comp_product" model="ea.component">
+            <field name="name">Products</field>
+            <field name="sequence">8</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_product"/>
+        </record>
+        <record id="comp_models" model="ea.component">
+            <field name="name">Models</field>
+            <field name="sequence">9</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_models"/>
+        </record>
+        <record id="comp_politics" model="ea.component">
+            <field name="name">Politics</field>
+            <field name="sequence">10</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_politics"/>
+        </record>
+        <record id="comp_vchain" model="ea.component">
+            <field name="name">Value Chain</field>
+            <field name="sequence">11</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_value_chain"/>
+        </record>
+        <record id="comp_vstream" model="ea.component">
+            <field name="name">Value Stream</field>
+            <field name="sequence">12</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_value_stream"/>
+        </record>
+        <record id="comp_req_business" model="ea.component">
+            <field name="name">Business Requirement</field>
+            <field name="sequence">13</field>
+            <field name="layer_id" ref="layer_business"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_business"/>
+        </record>
+        <record id="comp_step" model="ea.component">
+            <field name="name">Step</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_step"/>
+        </record>
+        <record id="comp_stage" model="ea.component">
+            <field name="name">Stage</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_stage"/>
+        </record>
+        <record id="comp_journey" model="ea.component">
+            <field name="name">Beneficiary Journey</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_journey"/>
+        </record>
+        <record id="comp_persona" model="ea.component">
+            <field name="name">Persona</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_persona"/>
+        </record>
+        <record id="comp_customer" model="ea.component">
+            <field name="name">Beneficiary</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_customer"/>
+        </record>
+        <record id="comp_req_bx" model="ea.component">
+            <field name="name">Beneficiary Experience Requirement</field>
+            <field name="sequence">6</field>
+            <field name="layer_id" ref="layer_cx"/>
+            <field name="data_model_id" ref="model_ea_entity_beneficiary_experience_requirements"/>
+        </record>
+        <record id="comp_app" model="ea.component">
+            <field name="name">Application (IS) (2 Levels)</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_application"/>
+            <field name="data_model_id" ref="model_ea_entity_application"/>
+        </record>
+        <record id="comp_app_ui" model="ea.component">
+            <field name="name">Application User Interface</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_application"/>
+            <field name="data_model_id" ref="model_ea_entity_application_ui"/>
+        </record>
+        <record id="comp_app_comp" model="ea.component">
+            <field name="name">Application Component</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_application"/>
+            <field name="data_model_id" ref="model_ea_entity_application_component"/>
+        </record>
+        <record id="comp_tii" model="ea.component">
+            <field name="name">Technical Integration Interface</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_application"/>
+            <field name="data_model_id" ref="model_ea_entity_technical_integration_interface"/>
+        </record>
+        <record id="comp_req_app" model="ea.component">
+            <field name="name">Application Requirement</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_application"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_application"/>
+        </record>
+        <record id="comp_dentity" model="ea.component">
+            <field name="name">Data Entity</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_data"/>
+            <field name="data_model_id" ref="model_ea_entity_data_entity"/>
+        </record>
+        <record id="comp_vault" model="ea.component">
+            <field name="name">Data Vault</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_data"/>
+            <field name="data_model_id" ref="model_ea_entity_data_vault"/>
+        </record>
+        <record id="comp_dattr" model="ea.component">
+            <field name="name">Data Attribute</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_data"/>
+            <field name="data_model_id" ref="model_ea_entity_data_attribute"/>
+        </record>
+        <record id="comp_req_data" model="ea.component">
+            <field name="name">Data Requirement</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_data"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_data"/>
+        </record>
+        <record id="comp_tservice" model="ea.component">
+            <field name="name">Technology Service (2 Levels)</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_technology"/>
+            <field name="data_model_id" ref="model_ea_entity_technology_service"/>
+        </record>
+        <record id="comp_tcomp" model="ea.component">
+            <field name="name">Technology Component</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_technology"/>
+            <field name="data_model_id" ref="model_ea_entity_technology_component"/>
+        </record>
+        <record id="comp_hardware" model="ea.component">
+            <field name="name">Hardware</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_technology"/>
+            <field name="data_model_id" ref="model_ea_entity_hardware"/>
+        </record>
+        <record id="comp_software" model="ea.component">
+            <field name="name">Software</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_technology"/>
+            <field name="data_model_id" ref="model_ea_entity_software"/>
+        </record>
+        <record id="comp_req_tech" model="ea.component">
+            <field name="name">Technology Requirement</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_technology"/>
+            <field name="data_model_id" ref="model_ea_entity_requirement_technology"/>
+        </record>
+        <record id="comp_sec_hw" model="ea.component">
+            <field name="name">Security Hardware</field>
+            <field name="sequence">1</field>
+            <field name="layer_id" ref="layer_security"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_apparatus"/>
+        </record>
+        <record id="comp_sec_sw" model="ea.component">
+            <field name="name">Security Software</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_security"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_software"/>
+        </record>
+        <record id="comp_sec_svc" model="ea.component">
+            <field name="name">Security Service</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_security"/>
+            <field name="data_model_id" ref="model_ea_cybersecurity_security_service"/>
+        </record>
+        <record id="comp_req_sec" model="ea.component">
+            <field name="name">Cybersecurity Structure Requirement</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_security"/>
+            <field name="data_model_id" ref="model_ea_entity_cybersecurity_structure_requirements"/>
+        </record>
+        <record id="comp_gap" model="ea.component">
+            <field name="name">Gap</field>
+            <field name="sequence">2</field>
+            <field name="layer_id" ref="layer_global"/>
+            <field name="data_model_id" ref="model_ea_entity_gap"/>
+        </record>
+        <record id="comp_wpackage" model="ea.component">
+            <field name="name">Work Package</field>
+            <field name="sequence">3</field>
+            <field name="layer_id" ref="layer_global"/>
+            <field name="data_model_id" ref="model_ea_entity_work_package"/>
+        </record>
+        <record id="comp_project" model="ea.component">
+            <field name="name">Project</field>
+            <field name="sequence">4</field>
+            <field name="layer_id" ref="layer_global"/>
+            <field name="data_model_id" ref="model_ea_entity_project"/>
+        </record>
+        <record id="comp_initiative" model="ea.component">
+            <field name="name">Initiatives</field>
+            <field name="sequence">5</field>
+            <field name="layer_id" ref="layer_global"/>
+            <field name="data_model_id" ref="model_ea_entity_initiatives"/>
+        </record>
+        <record id="ctype_1" model="ea.component.type">
+            <field name="name">Architecture Principles</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="ctype_2" model="ea.component.type">
+            <field name="name">Architecture Vision</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="ctype_3" model="ea.component.type">
+            <field name="name">Assumptions</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="ctype_4" model="ea.component.type">
+            <field name="name">Business Principles, Objectives &amp; Drivers</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="ctype_5" model="ea.component.type">
+            <field name="name">Business Strategy</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="ctype_6" model="ea.component.type">
+            <field name="name">Constraints</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="ctype_7" model="ea.component.type">
+            <field name="name">Drivers</field>
+            <field name="sequence">7</field>
+        </record>
+        <record id="ctype_8" model="ea.component.type">
+            <field name="name">Gaps</field>
+            <field name="sequence">8</field>
+        </record>
+        <record id="ctype_9" model="ea.component.type">
+            <field name="name">Locations</field>
+            <field name="sequence">9</field>
+        </record>
+        <record id="ctype_10" model="ea.component.type">
+            <field name="name">Requirements</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="ctype_11" model="ea.component.type">
+            <field name="name">Stakeholders</field>
+            <field name="sequence">11</field>
+        </record>
+        <record id="ctype_12" model="ea.component.type">
+            <field name="name">Technology Strategy</field>
+            <field name="sequence">12</field>
+        </record>
+        <record id="ctype_13" model="ea.component.type">
+            <field name="name">Beneficiary Experience</field>
+            <field name="sequence">13</field>
+        </record>
+        <record id="ctype_14" model="ea.component.type">
+            <field name="name">Beneficiary Journey</field>
+            <field name="sequence">14</field>
+        </record>
+        <record id="ctype_15" model="ea.component.type">
+            <field name="name">Cybersecurity Structure</field>
+            <field name="sequence">15</field>
+        </record>
+        <record id="ctype_16" model="ea.component.type">
+            <field name="name">Persona</field>
+            <field name="sequence">16</field>
+        </record>
+        <record id="ctype_17" model="ea.component.type">
+            <field name="name">Security Hardware</field>
+            <field name="sequence">17</field>
+        </record>
+        <record id="ctype_18" model="ea.component.type">
+            <field name="name">Security Service</field>
+            <field name="sequence">18</field>
+        </record>
+        <record id="ctype_19" model="ea.component.type">
+            <field name="name">Security Software</field>
+            <field name="sequence">19</field>
+        </record>
+        <record id="ctype_20" model="ea.component.type">
+            <field name="name">Stage</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="ctype_21" model="ea.component.type">
+            <field name="name">Step</field>
+            <field name="sequence">21</field>
+        </record>
+        <record id="ctype_22" model="ea.component.type">
+            <field name="name">Pillars</field>
+            <field name="sequence">22</field>
+        </record>
+        <record id="ctype_23" model="ea.component.type">
+            <field name="name">Digital Transformation Goals</field>
+            <field name="sequence">23</field>
+        </record>
+        <record id="ctype_24" model="ea.component.type">
+            <field name="name">Initiatives</field>
+            <field name="sequence">24</field>
+        </record>
+        <record id="ctype_25" model="ea.component.type">
+            <field name="name">Products</field>
+            <field name="sequence">25</field>
+        </record>
+        <record id="ctype_26" model="ea.component.type">
+            <field name="name">Process Group</field>
+            <field name="sequence">26</field>
+        </record>
+        <record id="ctype_27" model="ea.component.type">
+            <field name="name">Actors, Roles</field>
+            <field name="sequence">27</field>
+        </record>
+        <record id="ctype_28" model="ea.component.type">
+            <field name="name">Application Services</field>
+            <field name="sequence">28</field>
+        </record>
+        <record id="ctype_29" model="ea.component.type">
+            <field name="name">Business Capabilities</field>
+            <field name="sequence">29</field>
+        </record>
+        <record id="ctype_30" model="ea.component.type">
+            <field name="name">Business Information Services, Qualities, Contracts, Business Services</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="ctype_31" model="ea.component.type">
+            <field name="name">Course of Action</field>
+            <field name="sequence">31</field>
+        </record>
+        <record id="ctype_32" model="ea.component.type">
+            <field name="name">Data Entities</field>
+            <field name="sequence">32</field>
+        </record>
+        <record id="ctype_33" model="ea.component.type">
+            <field name="name">Functions, Organisation Units</field>
+            <field name="sequence">33</field>
+        </record>
+        <record id="ctype_34" model="ea.component.type">
+            <field name="name">Goals</field>
+            <field name="sequence">34</field>
+        </record>
+        <record id="ctype_35" model="ea.component.type">
+            <field name="name">Logical Application Components</field>
+            <field name="sequence">35</field>
+        </record>
+        <record id="ctype_36" model="ea.component.type">
+            <field name="name">Logical Data Components</field>
+            <field name="sequence">36</field>
+        </record>
+        <record id="ctype_37" model="ea.component.type">
+            <field name="name">Logical Technology Components</field>
+            <field name="sequence">37</field>
+        </record>
+        <record id="ctype_38" model="ea.component.type">
+            <field name="name">Measures</field>
+            <field name="sequence">38</field>
+        </record>
+        <record id="ctype_39" model="ea.component.type">
+            <field name="name">Objectives</field>
+            <field name="sequence">39</field>
+        </record>
+        <record id="ctype_40" model="ea.component.type">
+            <field name="name">Physical Application Components</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="ctype_41" model="ea.component.type">
+            <field name="name">Physical Data Components</field>
+            <field name="sequence">41</field>
+        </record>
+        <record id="ctype_42" model="ea.component.type">
+            <field name="name">Physical Technology Components</field>
+            <field name="sequence">42</field>
+        </record>
+        <record id="ctype_43" model="ea.component.type">
+            <field name="name">Products, Processes, Events, Controls</field>
+            <field name="sequence">43</field>
+        </record>
+        <record id="ctype_44" model="ea.component.type">
+            <field name="name">Technology Services</field>
+            <field name="sequence">44</field>
+        </record>
+        <record id="ctype_45" model="ea.component.type">
+            <field name="name">Value Streams</field>
+            <field name="sequence">45</field>
+        </record>
+        <record id="ctype_46" model="ea.component.type">
+            <field name="name">Beneficiary</field>
+            <field name="sequence">46</field>
+        </record>
+        <record id="ctype_47" model="ea.component.type">
+            <field name="name">Data Entity</field>
+            <field name="sequence">47</field>
+        </record>
+        <record id="ctype_48" model="ea.component.type">
+            <field name="name">Data Vault</field>
+            <field name="sequence">48</field>
+        </record>
+        <record id="ctype_49" model="ea.component.type">
+            <field name="name">Models</field>
+            <field name="sequence">49</field>
+        </record>
+        <record id="ctype_50" model="ea.component.type">
+            <field name="name">Politics</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="ctype_51" model="ea.component.type">
+            <field name="name">Data Attribute</field>
+            <field name="sequence">51</field>
+        </record>
+        <record id="ctype_52" model="ea.component.type">
+            <field name="name">Value Chain</field>
+            <field name="sequence">52</field>
+        </record>
+        <record id="ctype_53" model="ea.component.type">
+            <field name="name">Technical Integration Interface</field>
+            <field name="sequence">53</field>
+        </record>
+        <record id="ctype_54" model="ea.component.type">
+            <field name="name">Cybersecurity Structure Requirement</field>
+            <field name="sequence">54</field>
+        </record>
+        <record id="ctype_55" model="ea.component.type">
+            <field name="name">Beneficiary Experience Requirement</field>
+            <field name="sequence">55</field>
+        </record>
+    </data>
+</odoo>

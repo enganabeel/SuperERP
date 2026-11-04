@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ea_entity_report_list" model="ir.ui.view">
+        <field name="name">ea.entity.report.list</field>
+        <field name="model">ea.entity.report</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="layer_id"/>
+                <field name="component_id"/>
+                <field name="state" widget="badge"/>
+                <field name="change_type" widget="badge"/>
+                <field name="transition_id"/>
+                <button name="action_open_record" type="object" icon="fa-external-link" string="Open"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_report_pivot" model="ir.ui.view">
+        <field name="name">ea.entity.report.pivot</field>
+        <field name="model">ea.entity.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="layer_id" type="row"/>
+                <field name="component_id" type="row"/>
+                <field name="change_type" type="col"/>
+                <field name="entity_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ea_entity_report_graph" model="ir.ui.view">
+        <field name="name">ea.entity.report.graph</field>
+        <field name="model">ea.entity.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="component_id"/>
+                <field name="entity_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_ea_entity_report_search" model="ir.ui.view">
+        <field name="name">ea.entity.report.search</field>
+        <field name="model">ea.entity.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="layer_id"/>
+                <field name="component_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <separator/>
+                <filter string="Current state" name="filter_current" domain="[('change_type', 'in', ('none', 'active', 'maintain', 'optimize'))]"/>
+                <filter string="Future state" name="filter_future" domain="[('change_type', 'in', ('new', 'change'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Layer" name="group_layer" context="{'group_by': 'layer_id'}"/>
+                    <filter string="Component" name="group_component" context="{'group_by': 'component_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_report_landscape" model="ir.actions.act_window">
+        <field name="name">Enterprise Architecture Components Landscape</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'pivot_row_groupby': ['layer_id', 'component_id'], 'pivot_column_groupby': ['state']}</field>
+    </record>
+    <record id="action_report_improvements" model="ir.actions.act_window">
+        <field name="name">Improvements Status by Level</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'pivot_row_groupby': ['layer_id'], 'pivot_column_groupby': ['change_type']}</field>
+    </record>
+    <record id="action_report_current" model="ir.actions.act_window">
+        <field name="name">Current State Report</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="context">{'pivot_row_groupby': ['layer_id', 'component_id']}</field>
+        <field name="domain">[('change_type', 'in', ('none', 'active', 'maintain', 'optimize'))]</field>
+    </record>
+    <record id="action_report_future" model="ir.actions.act_window">
+        <field name="name">Future State Report</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="context">{'pivot_row_groupby': ['layer_id', 'component_id']}</field>
+        <field name="domain">[('change_type', 'in', ('new', 'change'))]</field>
+    </record>
+    <record id="action_report_compare_state" model="ir.actions.act_window">
+        <field name="name">Current vs Future by Status</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'pivot_row_groupby': ['component_id'], 'pivot_column_groupby': ['change_type']}</field>
+    </record>
+    <record id="action_report_compare_phase" model="ir.actions.act_window">
+        <field name="name">Current vs Future by Phase</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'pivot_row_groupby': ['component_id'], 'pivot_column_groupby': ['transition_id']}</field>
+    </record>
+    <record id="action_report_phases" model="ir.actions.act_window">
+        <field name="name">Elements across Phases</field>
+        <field name="res_model">ea.entity.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'group_by': ['transition_id', 'layer_id']}</field>
+    </record>
+    <record id="view_ea_component_relation_pivot" model="ir.ui.view">
+        <field name="name">ea.component.relation.pivot</field>
+        <field name="model">ea.component.relation</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="source_type" type="row"/>
+                <field name="dest_type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_report_matrix" model="ir.actions.act_window">
+        <field name="name">Relations Matrix Report</field>
+        <field name="res_model">ea.component.relation</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+    <record id="view_ea_entity_gap_pivot" model="ir.ui.view">
+        <field name="name">ea.entity.gap.pivot</field>
+        <field name="model">ea.entity.gap</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="package_id" type="row"/>
+                <field name="affected_layer_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ea_entity_gap_graph" model="ir.ui.view">
+        <field name="name">ea.entity.gap.graph</field>
+        <field name="model">ea.entity.gap</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="affected_type_id"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_report_gap_analysis" model="ir.actions.act_window">
+        <field name="name">Gap Analysis - Work Package</field>
+        <field name="res_model">ea.entity.gap</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+    <record id="action_report_gaps" model="ir.actions.act_window">
+        <field name="name">Gaps Report</field>
+        <field name="res_model">ea.entity.gap</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'group_by': ['affected_layer_id']}</field>
+    </record>
+    <record id="action_report_gap_packages" model="ir.actions.act_window">
+        <field name="name">Gaps and Work Packages</field>
+        <field name="res_model">ea.entity.gap</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'group_by': ['package_id']}</field>
+    </record>
+    <record id="view_ea_entity_project_pivot" model="ir.ui.view">
+        <field name="name">ea.entity.project.pivot</field>
+        <field name="model">ea.entity.project</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="project_status" type="row"/>
+                <field name="project_stage" type="col"/>
+                <field name="project_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ea_entity_project_graph" model="ir.ui.view">
+        <field name="name">ea.entity.project.graph</field>
+        <field name="model">ea.entity.project</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="project_status"/>
+                <field name="project_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_ea_entity_project_report_goals" model="ir.ui.view">
+        <field name="name">ea.entity.project.report.goals</field>
+        <field name="model">ea.entity.project</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="project_status" widget="badge"/>
+                <field name="objective_ids" widget="many2many_tags"/>
+                <field name="measure_ids" widget="many2many_tags"/>
+                <field name="initiative_ids" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_report_projects_goals" model="ir.actions.act_window">
+        <field name="name">Digital Transformation Projects vs Goals and Indicators</field>
+        <field name="res_model">ea.entity.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ea_entity_project_report_goals"/>
+    </record>
+    <record id="action_report_projects_follow" model="ir.actions.act_window">
+        <field name="name">Projects Follow-up</field>
+        <field name="res_model">ea.entity.project</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+    <record id="view_ea_report_cap_service_app" model="ir.ui.view">
+        <field name="name">view_ea_report_cap_service_app</field>
+        <field name="model">ea.entity.business.service</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="business_capability_ids" widget="many2many_tags"/>
+                <field name="application_ids" widget="many2many_tags"/>
+                <field name="process_ids" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_report_cap_service" model="ir.ui.view">
+        <field name="name">view_ea_report_cap_service</field>
+        <field name="model">ea.entity.business.capability</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="business_service_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_report_app_tech" model="ir.ui.view">
+        <field name="name">view_ea_report_app_tech</field>
+        <field name="model">ea.entity.application</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="technology_component_ids" widget="many2many_tags"/>
+                <field name="server_ids" widget="many2many_tags"/>
+                <field name="database_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_report_tech_services" model="ir.ui.view">
+        <field name="name">view_ea_report_tech_services</field>
+        <field name="model">ea.entity.technology.service</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="technology_component_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_report_apps" model="ir.ui.view">
+        <field name="name">view_ea_report_apps</field>
+        <field name="model">ea.entity.application</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="application_status" widget="badge"/>
+                <field name="application_domain"/>
+                <field name="app_owner_id"/>
+                <field name="importance"/>
+                <field name="service_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_report_org" model="ir.ui.view">
+        <field name="name">view_ea_report_org</field>
+        <field name="model">ea.entity.organization.unit</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="business_capability_ids" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_data_entity_pivot" model="ir.ui.view">
+        <field name="name">ea.entity.data.entity.pivot</field>
+        <field name="model">ea.entity.data.entity</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="data_classification" type="row"/>
+                <field name="organization_unit_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ea_entity_data_entity_graph" model="ir.ui.view">
+        <field name="name">ea.entity.data.entity.graph</field>
+        <field name="model">ea.entity.data.entity</field>
+        <field name="arch" type="xml">
+            <graph type="pie">
+                <field name="data_classification"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_ea_entity_application_pivot" model="ir.ui.view">
+        <field name="name">ea.entity.application.pivot</field>
+        <field name="model">ea.entity.application</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="application_domain" type="row"/>
+                <field name="application_status" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_report_cap_service_app" model="ir.actions.act_window">
+        <field name="name">Business Capabilities - Services - Applications</field>
+        <field name="res_model">ea.entity.business.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ea_report_cap_service_app"/>
+    </record>
+    <record id="action_report_app_tech" model="ir.actions.act_window">
+        <field name="name">Applications - Technology</field>
+        <field name="res_model">ea.entity.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ea_report_app_tech"/>
+    </record>
+    <record id="action_report_cap_service" model="ir.actions.act_window">
+        <field name="name">Business Capabilities - Services</field>
+        <field name="res_model">ea.entity.business.capability</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ea_report_cap_service"/>
+    </record>
+    <record id="action_report_data_classification" model="ir.actions.act_window">
+        <field name="name">Data Entities Classification</field>
+        <field name="res_model">ea.entity.data.entity</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+    <record id="action_report_data_attributes" model="ir.actions.act_window">
+        <field name="name">Data Attributes per Data Entity</field>
+        <field name="res_model">ea.entity.data.attribute</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['data_entity_id']}</field>
+    </record>
+    <record id="action_report_tech_services" model="ir.actions.act_window">
+        <field name="name">Technology Services Report</field>
+        <field name="res_model">ea.entity.technology.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ea_report_tech_services"/>
+    </record>
+    <record id="action_report_apps" model="ir.actions.act_window">
+        <field name="name">Applications Report</field>
+        <field name="res_model">ea.entity.application</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'group_by': ['application_status']}</field>
+        <field name="view_id" ref="view_ea_report_apps"/>
+    </record>
+    <record id="action_report_capability_map" model="ir.actions.act_window">
+        <field name="name">Business Capabilities Map</field>
+        <field name="res_model">ea.entity.business.capability</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'group_by': ['capacity_classification']}</field>
+    </record>
+    <record id="action_report_org_structure" model="ir.actions.act_window">
+        <field name="name">Organizational Structure</field>
+        <field name="res_model">ea.entity.organization.unit</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'group_by': ['parent_id']}</field>
+        <field name="view_id" ref="view_ea_report_org"/>
+    </record>
+</odoo>

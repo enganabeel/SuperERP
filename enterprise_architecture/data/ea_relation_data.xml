@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rel_1" model="ea.component.relation">
+            <field name="name">Decomposes</field>
+            <field name="sequence">1</field>
+            <field name="source_type" ref="comp_cap"/>
+            <field name="dest_type" ref="comp_service"/>
+        </record>
+        <record id="rel_2" model="ea.component.relation">
+            <field name="name">Connected through</field>
+            <field name="sequence">2</field>
+            <field name="source_type" ref="comp_app"/>
+            <field name="dest_type" ref="comp_app_ui"/>
+        </record>
+        <record id="rel_3" model="ea.component.relation">
+            <field name="name">Delivered Through</field>
+            <field name="sequence">3</field>
+            <field name="source_type" ref="comp_service"/>
+            <field name="dest_type" ref="comp_process"/>
+        </record>
+        <record id="rel_4" model="ea.component.relation">
+            <field name="name">Automated by</field>
+            <field name="sequence">4</field>
+            <field name="source_type" ref="comp_service"/>
+            <field name="dest_type" ref="comp_app"/>
+        </record>
+        <record id="rel_5" model="ea.component.relation">
+            <field name="name">Decomposes</field>
+            <field name="sequence">5</field>
+            <field name="source_type" ref="comp_app"/>
+            <field name="dest_type" ref="comp_app_comp"/>
+        </record>
+        <record id="rel_6" model="ea.component.relation">
+            <field name="name">Own</field>
+            <field name="sequence">6</field>
+            <field name="source_type" ref="comp_org"/>
+            <field name="dest_type" ref="comp_cap"/>
+        </record>
+        <record id="rel_7" model="ea.component.relation">
+            <field name="name">Hosted in</field>
+            <field name="sequence">7</field>
+            <field name="source_type" ref="comp_app"/>
+            <field name="dest_type" ref="comp_req_tech"/>
+        </record>
+        <record id="rel_8" model="ea.component.relation">
+            <field name="name">Define</field>
+            <field name="sequence">8</field>
+            <field name="source_type" ref="comp_gap"/>
+            <field name="dest_type" ref="comp_wpackage"/>
+        </record>
+        <record id="rel_9" model="ea.component.relation">
+            <field name="name">Define</field>
+            <field name="sequence">9</field>
+            <field name="source_type" ref="comp_req_strategy"/>
+            <field name="dest_type" ref="comp_driver"/>
+        </record>
+        <record id="rel_10" model="ea.component.relation">
+            <field name="name">Define</field>
+            <field name="sequence">10</field>
+            <field name="source_type" ref="comp_stakeholder"/>
+            <field name="dest_type" ref="comp_req_strategy"/>
+        </record>
+        <record id="rel_11" model="ea.component.relation">
+            <field name="name">Delivers</field>
+            <field name="sequence">11</field>
+            <field name="source_type" ref="comp_wpackage"/>
+            <field name="dest_type" ref="comp_project"/>
+        </record>
+        <record id="rel_12" model="ea.component.relation">
+            <field name="name">Executed by</field>
+            <field name="sequence">12</field>
+            <field name="source_type" ref="comp_role"/>
+            <field name="dest_type" ref="comp_actor"/>
+        </record>
+        <record id="rel_13" model="ea.component.relation">
+            <field name="name">Govern</field>
+            <field name="sequence">13</field>
+            <field name="source_type" ref="comp_principle"/>
+            <field name="dest_type" ref="comp_gap"/>
+        </record>
+        <record id="rel_14" model="ea.component.relation">
+            <field name="name">Measured by</field>
+            <field name="sequence">14</field>
+            <field name="source_type" ref="comp_objective"/>
+            <field name="dest_type" ref="comp_measure"/>
+        </record>
+        <record id="rel_15" model="ea.component.relation">
+            <field name="name">Realizes by</field>
+            <field name="sequence">15</field>
+            <field name="source_type" ref="comp_driver"/>
+            <field name="dest_type" ref="comp_principle"/>
+        </record>
+        <record id="rel_16" model="ea.component.relation">
+            <field name="name">Own</field>
+            <field name="sequence">16</field>
+            <field name="source_type" ref="comp_persona"/>
+            <field name="dest_type" ref="comp_journey"/>
+        </record>
+        <record id="rel_17" model="ea.component.relation">
+            <field name="name">Represent</field>
+            <field name="sequence">17</field>
+            <field name="source_type" ref="comp_customer"/>
+            <field name="dest_type" ref="comp_persona"/>
+        </record>
+        <record id="rel_18" model="ea.component.relation">
+            <field name="name">Decomposes</field>
+            <field name="sequence">18</field>
+            <field name="source_type" ref="comp_tservice"/>
+            <field name="dest_type" ref="comp_req_tech"/>
+        </record>
+        <record id="rel_19" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">19</field>
+            <field name="source_type" ref="comp_sec_hw"/>
+            <field name="dest_type" ref="comp_app"/>
+        </record>
+        <record id="rel_20" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">20</field>
+            <field name="source_type" ref="comp_sec_hw"/>
+            <field name="dest_type" ref="comp_app_comp"/>
+        </record>
+        <record id="rel_21" model="ea.component.relation">
+            <field name="name">Owned by</field>
+            <field name="sequence">21</field>
+            <field name="source_type" ref="comp_sec_hw"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_22" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">22</field>
+            <field name="source_type" ref="comp_sec_sw"/>
+            <field name="dest_type" ref="comp_app"/>
+        </record>
+        <record id="rel_23" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">23</field>
+            <field name="source_type" ref="comp_sec_sw"/>
+            <field name="dest_type" ref="comp_app_comp"/>
+        </record>
+        <record id="rel_24" model="ea.component.relation">
+            <field name="name">Owned by</field>
+            <field name="sequence">24</field>
+            <field name="source_type" ref="comp_sec_sw"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_25" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">25</field>
+            <field name="source_type" ref="comp_sec_svc"/>
+            <field name="dest_type" ref="comp_app"/>
+        </record>
+        <record id="rel_26" model="ea.component.relation">
+            <field name="name">Secures</field>
+            <field name="sequence">26</field>
+            <field name="source_type" ref="comp_sec_svc"/>
+            <field name="dest_type" ref="comp_app_comp"/>
+        </record>
+        <record id="rel_27" model="ea.component.relation">
+            <field name="name">Owned by</field>
+            <field name="sequence">27</field>
+            <field name="source_type" ref="comp_sec_svc"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_28" model="ea.component.relation">
+            <field name="name">Realizes by</field>
+            <field name="sequence">28</field>
+            <field name="source_type" ref="comp_req_tech"/>
+            <field name="dest_type" ref="comp_tcomp"/>
+        </record>
+        <record id="rel_29" model="ea.component.relation">
+            <field name="name">Realizes by</field>
+            <field name="sequence">29</field>
+            <field name="source_type" ref="comp_tcomp"/>
+            <field name="dest_type" ref="comp_hardware"/>
+        </record>
+        <record id="rel_30" model="ea.component.relation">
+            <field name="name">Realizes by</field>
+            <field name="sequence">30</field>
+            <field name="source_type" ref="comp_tcomp"/>
+            <field name="dest_type" ref="comp_software"/>
+        </record>
+        <record id="rel_31" model="ea.component.relation">
+            <field name="name">Represent</field>
+            <field name="sequence">31</field>
+            <field name="source_type" ref="comp_process"/>
+            <field name="dest_type" ref="comp_customer"/>
+        </record>
+        <record id="rel_32" model="ea.component.relation">
+            <field name="name">Belongs to</field>
+            <field name="sequence">32</field>
+            <field name="source_type" ref="comp_objective"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_33" model="ea.component.relation">
+            <field name="name">Owns</field>
+            <field name="sequence">33</field>
+            <field name="source_type" ref="comp_org"/>
+            <field name="dest_type" ref="comp_objective"/>
+        </record>
+        <record id="rel_34" model="ea.component.relation">
+            <field name="name">Executed by</field>
+            <field name="sequence">34</field>
+            <field name="source_type" ref="comp_project"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_35" model="ea.component.relation">
+            <field name="name">Owns</field>
+            <field name="sequence">35</field>
+            <field name="source_type" ref="comp_org"/>
+            <field name="dest_type" ref="comp_project"/>
+        </record>
+        <record id="rel_36" model="ea.component.relation">
+            <field name="name">Provided to</field>
+            <field name="sequence">36</field>
+            <field name="source_type" ref="comp_product"/>
+            <field name="dest_type" ref="comp_customer"/>
+        </record>
+        <record id="rel_37" model="ea.component.relation">
+            <field name="name">Provided through</field>
+            <field name="sequence">37</field>
+            <field name="source_type" ref="comp_product"/>
+            <field name="dest_type" ref="comp_process"/>
+        </record>
+        <record id="rel_38" model="ea.component.relation">
+            <field name="name">Provided through</field>
+            <field name="sequence">38</field>
+            <field name="source_type" ref="comp_product"/>
+            <field name="dest_type" ref="comp_service"/>
+        </record>
+        <record id="rel_39" model="ea.component.relation">
+            <field name="name">Output</field>
+            <field name="sequence">39</field>
+            <field name="source_type" ref="comp_product"/>
+            <field name="dest_type" ref="comp_measure"/>
+        </record>
+        <record id="rel_40" model="ea.component.relation">
+            <field name="name">Used in</field>
+            <field name="sequence">40</field>
+            <field name="source_type" ref="comp_dentity"/>
+            <field name="dest_type" ref="comp_app"/>
+        </record>
+        <record id="rel_41" model="ea.component.relation">
+            <field name="name">Related to</field>
+            <field name="sequence">41</field>
+            <field name="source_type" ref="comp_dentity"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_42" model="ea.component.relation">
+            <field name="name">Related to</field>
+            <field name="sequence">42</field>
+            <field name="source_type" ref="comp_dentity"/>
+            <field name="dest_type" ref="comp_cap"/>
+        </record>
+        <record id="rel_43" model="ea.component.relation">
+            <field name="name">Responsibility</field>
+            <field name="sequence">43</field>
+            <field name="source_type" ref="comp_dentity"/>
+            <field name="dest_type" ref="comp_role"/>
+        </record>
+        <record id="rel_44" model="ea.component.relation">
+            <field name="name">Composed of</field>
+            <field name="sequence">44</field>
+            <field name="source_type" ref="comp_dentity"/>
+            <field name="dest_type" ref="comp_dattr"/>
+        </record>
+        <record id="rel_45" model="ea.component.relation">
+            <field name="name">Describes</field>
+            <field name="sequence">45</field>
+            <field name="source_type" ref="comp_dattr"/>
+            <field name="dest_type" ref="comp_dentity"/>
+        </record>
+        <record id="rel_46" model="ea.component.relation">
+            <field name="name">Secured by</field>
+            <field name="sequence">46</field>
+            <field name="source_type" ref="comp_vault"/>
+            <field name="dest_type" ref="comp_sec_hw"/>
+        </record>
+        <record id="rel_47" model="ea.component.relation">
+            <field name="name">Secured by</field>
+            <field name="sequence">47</field>
+            <field name="source_type" ref="comp_vault"/>
+            <field name="dest_type" ref="comp_sec_sw"/>
+        </record>
+        <record id="rel_48" model="ea.component.relation">
+            <field name="name">Hosted on</field>
+            <field name="sequence">48</field>
+            <field name="source_type" ref="comp_vault"/>
+            <field name="dest_type" ref="comp_hardware"/>
+        </record>
+        <record id="rel_49" model="ea.component.relation">
+            <field name="name">Contains</field>
+            <field name="sequence">49</field>
+            <field name="source_type" ref="comp_vault"/>
+            <field name="dest_type" ref="comp_dentity"/>
+        </record>
+        <record id="rel_50" model="ea.component.relation">
+            <field name="name">Realizes by</field>
+            <field name="sequence">50</field>
+            <field name="source_type" ref="comp_goal"/>
+            <field name="dest_type" ref="comp_objective"/>
+        </record>
+        <record id="rel_51" model="ea.component.relation">
+            <field name="name">Supported by</field>
+            <field name="sequence">51</field>
+            <field name="source_type" ref="comp_goal"/>
+            <field name="dest_type" ref="comp_org"/>
+        </record>
+        <record id="rel_52" model="ea.component.relation">
+            <field name="name">Contain</field>
+            <field name="sequence">52</field>
+            <field name="source_type" ref="comp_journey"/>
+            <field name="dest_type" ref="comp_stage"/>
+        </record>
+        <record id="rel_53" model="ea.component.relation">
+            <field name="name">Contain</field>
+            <field name="sequence">53</field>
+            <field name="source_type" ref="comp_stage"/>
+            <field name="dest_type" ref="comp_step"/>
+        </record>
+        <record id="rel_54" model="ea.component.relation">
+            <field name="name">Contains</field>
+            <field name="sequence">54</field>
+            <field name="source_type" ref="comp_org"/>
+            <field name="dest_type" ref="comp_role"/>
+        </record>
+        <record id="rel_55" model="ea.component.relation">
+            <field name="name">Creates</field>
+            <field name="sequence">55</field>
+            <field name="source_type" ref="comp_driver"/>
+            <field name="dest_type" ref="comp_goal"/>
+        </record>
+    </data>
+</odoo>

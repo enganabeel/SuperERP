@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ea_entity_technology_service_list" model="ir.ui.view">
+        <field name="name">ea.entity.technology.service.list</field>
+        <field name="model">ea.entity.technology.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="parent_id" optional="show"/>
+                <field name="change_type" widget="badge" optional="show"/>
+                <field name="transition_id" optional="hide"/>
+                <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_review'" decoration-success="state == 'posted'" decoration-warning="state == 'to_be_reviewed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_service_kanban" model="ir.ui.view">
+        <field name="name">ea.entity.technology.service.kanban</field>
+        <field name="model">ea.entity.technology.service</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bolder"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="ref" class="text-muted"/>
+                        <div class="mt-2"><field name="change_type" widget="badge"/></div>
+                        <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_service_search" model="ir.ui.view">
+        <field name="name">ea.entity.technology.service.search</field>
+        <field name="model">ea.entity.technology.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('code', 'ilike', self)]" string="Name"/>
+                <field name="ref"/>
+                <field name="tags_ids"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In-Review" name="filter_in_review" domain="[('state', '=', 'in_review')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="To Be Reviewed" name="filter_to_review" domain="[('state', '=', 'to_be_reviewed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                    <filter string="Parent" name="group_parent" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_service_form" model="ir.ui.view">
+        <field name="name">ea.entity.technology.service.form</field>
+        <field name="model">ea.entity.technology.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" string="Review" type="object" class="oe_highlight" invisible="state not in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_post" string="Post" type="object" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_set_status" string="Set Status" type="object" invisible="not id"/>
+                    <button name="action_new_version" string="New Version" type="object" invisible="not id"/>
+                    <field name="state_a" widget="statusbar" invisible="state == 'to_be_reviewed'"/>
+                    <field name="state_b" widget="statusbar" invisible="state != 'to_be_reviewed'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="need_review" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_changes" invisible="1"/>
+                    <div role="alert" class="alert alert-danger text-center" invisible="not need_review">Please be noted that any change to Name or Description or Change Description will set the record To Be Reviewed!</div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Idea" bg_color="text-bg-secondary" invisible="change_type != 'none' or not active"/>
+                    <widget name="web_ribbon" title="Planned" bg_color="text-bg-primary" invisible="change_type != 'new' or not active"/>
+                    <widget name="web_ribbon" title="Build" bg_color="text-bg-warning" invisible="change_type != 'change' or not active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="change_type != 'active' or not active"/>
+                    <widget name="web_ribbon" title="Maintain" bg_color="text-bg-info" invisible="change_type != 'maintain' or not active"/>
+                    <widget name="web_ribbon" title="Optimize" bg_color="text-bg-info" invisible="change_type != 'optimize' or not active"/>
+                    <widget name="web_ribbon" title="Sunset" bg_color="text-bg-danger" invisible="change_type != 'cancel' or not active"/>
+                    <widget name="web_ribbon" title="Retired" bg_color="text-bg-dark" invisible="change_type != 'old' or not active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_gap" icon="fa-ticket" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids_number" string="Gaps" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_open_ea_model_diagram" icon="fa-code-fork" string="View Flow" invisible="not id"/>
+                        <button class="oe_stat_button" type="object" name="action_new_version" icon="fa-clone" invisible="versions_count == 0">
+                            <field name="versions_count" string="Versions" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-3">
+                            <field name="ref" readonly="1" class="oe_inline"/>
+                            <field name="name" placeholder="e.g. Enter Your Entity Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id" domain="[('id', '!=', id)]"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="change_type"/>
+                        </group>
+                        <group>
+                            <field name="transition_id"/>
+                            <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="type_id" options="{'no_create': True}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" widget="html" nolabel="1"/>
+                            <group invisible="not has_changes">
+                                <field name="change_description" widget="html" string="Change Reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Relations" name="relations">
+                            <separator string="Technology Components"/>
+                            <field name="technology_component_ids" nolabel="1"/>
+                        </page>
+                        <page string="Gaps" name="gaps" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids" nolabel="1"/>
+                        </page>
+                        <page string="Versions" name="versions" invisible="not version_parent_entity_id and not version_previous_entity_id and not version_next_entity_id and versions_count == 0">
+                            <group>
+                                <field name="version_parent_entity_id" readonly="1" invisible="not version_parent_entity_id"/>
+                                <field name="version_previous_entity_id" readonly="1" invisible="not version_previous_entity_id"/>
+                                <field name="version_next_entity_id" readonly="1" invisible="not version_next_entity_id"/>
+                            </group>
+                            <field name="version_entity_ids" readonly="1" nolabel="1">
+                                <list><field name="ref"/><field name="name"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_ea_entity_technology_service" model="ir.actions.act_window">
+        <field name="name">Technology Services</field>
+        <field name="res_model">ea.entity.technology.service</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first record</p></field>
+    </record>
+    <record id="view_ea_entity_technology_component_list" model="ir.ui.view">
+        <field name="name">ea.entity.technology.component.list</field>
+        <field name="model">ea.entity.technology.component</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="change_type" widget="badge" optional="show"/>
+                <field name="transition_id" optional="hide"/>
+                <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_review'" decoration-success="state == 'posted'" decoration-warning="state == 'to_be_reviewed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_component_kanban" model="ir.ui.view">
+        <field name="name">ea.entity.technology.component.kanban</field>
+        <field name="model">ea.entity.technology.component</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bolder"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="ref" class="text-muted"/>
+                        <div class="mt-2"><field name="change_type" widget="badge"/></div>
+                        <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_component_search" model="ir.ui.view">
+        <field name="name">ea.entity.technology.component.search</field>
+        <field name="model">ea.entity.technology.component</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('code', 'ilike', self)]" string="Name"/>
+                <field name="ref"/>
+                <field name="tags_ids"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In-Review" name="filter_in_review" domain="[('state', '=', 'in_review')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="To Be Reviewed" name="filter_to_review" domain="[('state', '=', 'to_be_reviewed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ea_entity_technology_component_form" model="ir.ui.view">
+        <field name="name">ea.entity.technology.component.form</field>
+        <field name="model">ea.entity.technology.component</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" string="Review" type="object" class="oe_highlight" invisible="state not in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_post" string="Post" type="object" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_set_status" string="Set Status" type="object" invisible="not id"/>
+                    <button name="action_new_version" string="New Version" type="object" invisible="not id"/>
+                    <field name="state_a" widget="statusbar" invisible="state == 'to_be_reviewed'"/>
+                    <field name="state_b" widget="statusbar" invisible="state != 'to_be_reviewed'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="need_review" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_changes" invisible="1"/>
+                    <div role="alert" class="alert alert-danger text-center" invisible="not need_review">Please be noted that any change to Name or Description or Change Description will set the record To Be Reviewed!</div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Idea" bg_color="text-bg-secondary" invisible="change_type != 'none' or not active"/>
+                    <widget name="web_ribbon" title="Planned" bg_color="text-bg-primary" invisible="change_type != 'new' or not active"/>
+                    <widget name="web_ribbon" title="Build" bg_color="text-bg-warning" invisible="change_type != 'change' or not active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="change_type != 'active' or not active"/>
+                    <widget name="web_ribbon" title="Maintain" bg_color="text-bg-info" invisible="change_type != 'maintain' or not active"/>
+                    <widget name="web_ribbon" title="Optimize" bg_color="text-bg-info" invisible="change_type != 'optimize' or not active"/>
+                    <widget name="web_ribbon" title="Sunset" bg_color="text-bg-danger" invisible="change_type != 'cancel' or not active"/>
+                    <widget name="web_ribbon" title="Retired" bg_color="text-bg-dark" invisible="change_type != 'old' or not active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_gap" icon="fa-ticket" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids_number" string="Gaps" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_open_ea_model_diagram" icon="fa-code-fork" string="View Flow" invisible="not id"/>
+                        <button class="oe_stat_button" type="object" name="action_new_version" icon="fa-clone" invisible="versions_count == 0">
+                            <field name="versions_count" string="Versions" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-3">
+                            <field name="ref" readonly="1" class="oe_inline"/>
+                            <field name="name" placeholder="e.g. Enter Your Entity Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="change_type"/>
+                        </group>
+                        <group>
+                            <field name="transition_id"/>
+                            <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="type_id" options="{'no_create': True}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" widget="html" nolabel="1"/>
+                            <group invisible="not has_changes">
+                                <field name="change_description" widget="html" string="Change Reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Relations" name="relations">
+                            <separator string="Applications"/>
+                            <field name="application_ids" nolabel="1"/>
+                            <separator string="Technology Services"/>
+                            <field name="technology_service_ids" nolabel="1"/>
+                            <separator string="Hardware"/>
+                            <field name="hardware_ids" nolabel="1"/>
+                            <separator string="Software"/>
+                            <field name="software_ids" nolabel="1"/>
+                        </page>
+                        <page string="Gaps" name="gaps" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids" nolabel="1"/>
+                        </page>
+                        <page string="Versions" name="versions" invisible="not version_parent_entity_id and not version_previous_entity_id and not version_next_entity_id and versions_count == 0">
+                            <group>
+                                <field name="version_parent_entity_id" readonly="1" invisible="not version_parent_entity_id"/>
+                                <field name="version_previous_entity_id" readonly="1" invisible="not version_previous_entity_id"/>
+                                <field name="version_next_entity_id" readonly="1" invisible="not version_next_entity_id"/>
+                            </group>
+                            <field name="version_entity_ids" readonly="1" nolabel="1">
+                                <list><field name="ref"/><field name="name"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_ea_entity_technology_component" model="ir.actions.act_window">
+        <field name="name">Technology Components</field>
+        <field name="res_model">ea.entity.technology.component</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first record</p></field>
+    </record>
+    <record id="view_ea_entity_hardware_list" model="ir.ui.view">
+        <field name="name">ea.entity.hardware.list</field>
+        <field name="model">ea.entity.hardware</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="hardware_type" optional="show"/>
+                <field name="hardware_other_types" optional="show"/>
+                <field name="hardware_detailed_type_server" optional="show"/>
+                <field name="hardware_detailed_type_storage" optional="show"/>
+                <field name="change_type" widget="badge" optional="show"/>
+                <field name="transition_id" optional="hide"/>
+                <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_review'" decoration-success="state == 'posted'" decoration-warning="state == 'to_be_reviewed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_hardware_kanban" model="ir.ui.view">
+        <field name="name">ea.entity.hardware.kanban</field>
+        <field name="model">ea.entity.hardware</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bolder"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="ref" class="text-muted"/>
+                        <div class="mt-2"><field name="change_type" widget="badge"/></div>
+                        <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_hardware_search" model="ir.ui.view">
+        <field name="name">ea.entity.hardware.search</field>
+        <field name="model">ea.entity.hardware</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('code', 'ilike', self)]" string="Name"/>
+                <field name="ref"/>
+                <field name="tags_ids"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In-Review" name="filter_in_review" domain="[('state', '=', 'in_review')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="To Be Reviewed" name="filter_to_review" domain="[('state', '=', 'to_be_reviewed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ea_entity_hardware_form" model="ir.ui.view">
+        <field name="name">ea.entity.hardware.form</field>
+        <field name="model">ea.entity.hardware</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" string="Review" type="object" class="oe_highlight" invisible="state not in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_post" string="Post" type="object" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_set_status" string="Set Status" type="object" invisible="not id"/>
+                    <button name="action_new_version" string="New Version" type="object" invisible="not id"/>
+                    <field name="state_a" widget="statusbar" invisible="state == 'to_be_reviewed'"/>
+                    <field name="state_b" widget="statusbar" invisible="state != 'to_be_reviewed'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="need_review" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_changes" invisible="1"/>
+                    <div role="alert" class="alert alert-danger text-center" invisible="not need_review">Please be noted that any change to Name or Description or Change Description will set the record To Be Reviewed!</div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Idea" bg_color="text-bg-secondary" invisible="change_type != 'none' or not active"/>
+                    <widget name="web_ribbon" title="Planned" bg_color="text-bg-primary" invisible="change_type != 'new' or not active"/>
+                    <widget name="web_ribbon" title="Build" bg_color="text-bg-warning" invisible="change_type != 'change' or not active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="change_type != 'active' or not active"/>
+                    <widget name="web_ribbon" title="Maintain" bg_color="text-bg-info" invisible="change_type != 'maintain' or not active"/>
+                    <widget name="web_ribbon" title="Optimize" bg_color="text-bg-info" invisible="change_type != 'optimize' or not active"/>
+                    <widget name="web_ribbon" title="Sunset" bg_color="text-bg-danger" invisible="change_type != 'cancel' or not active"/>
+                    <widget name="web_ribbon" title="Retired" bg_color="text-bg-dark" invisible="change_type != 'old' or not active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_gap" icon="fa-ticket" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids_number" string="Gaps" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_open_ea_model_diagram" icon="fa-code-fork" string="View Flow" invisible="not id"/>
+                        <button class="oe_stat_button" type="object" name="action_new_version" icon="fa-clone" invisible="versions_count == 0">
+                            <field name="versions_count" string="Versions" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-3">
+                            <field name="ref" readonly="1" class="oe_inline"/>
+                            <field name="name" placeholder="e.g. Enter Your Entity Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="hardware_type"/>
+                            <field name="hardware_other_types"/>
+                            <field name="hardware_detailed_type_server"/>
+                            <field name="hardware_detailed_type_storage"/>
+                            <field name="hardware_detailed_type_security"/>
+                            <field name="hardware_detailed_type_backup"/>
+                            <field name="hardware_detailed_type_other"/>
+                            <field name="vendor"/>
+                            <field name="model_name"/>
+                            <field name="os_name"/>
+                            <field name="os_name_other"/>
+                            <field name="os_introduction_year"/>
+                            <field name="business_severity"/>
+                            <field name="total_cost"/>
+                            <field name="annual_maintenance_cost"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="change_type"/>
+                        </group>
+                        <group>
+                            <field name="transition_id"/>
+                            <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="type_id" options="{'no_create': True}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" widget="html" nolabel="1"/>
+                            <group invisible="not has_changes">
+                                <field name="change_description" widget="html" string="Change Reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Relations" name="relations">
+                            <separator string="Technology Components"/>
+                            <field name="technology_component_ids" nolabel="1"/>
+                        </page>
+                        <page string="Gaps" name="gaps" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids" nolabel="1"/>
+                        </page>
+                        <page string="Versions" name="versions" invisible="not version_parent_entity_id and not version_previous_entity_id and not version_next_entity_id and versions_count == 0">
+                            <group>
+                                <field name="version_parent_entity_id" readonly="1" invisible="not version_parent_entity_id"/>
+                                <field name="version_previous_entity_id" readonly="1" invisible="not version_previous_entity_id"/>
+                                <field name="version_next_entity_id" readonly="1" invisible="not version_next_entity_id"/>
+                            </group>
+                            <field name="version_entity_ids" readonly="1" nolabel="1">
+                                <list><field name="ref"/><field name="name"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_ea_entity_hardware" model="ir.actions.act_window">
+        <field name="name">Hardware</field>
+        <field name="res_model">ea.entity.hardware</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first record</p></field>
+    </record>
+    <record id="view_ea_entity_software_list" model="ir.ui.view">
+        <field name="name">ea.entity.software.list</field>
+        <field name="model">ea.entity.software</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="software_type" optional="show"/>
+                <field name="software_type_other" optional="show"/>
+                <field name="software_vendor" optional="show"/>
+                <field name="introduction_year" optional="show"/>
+                <field name="change_type" widget="badge" optional="show"/>
+                <field name="transition_id" optional="hide"/>
+                <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_review'" decoration-success="state == 'posted'" decoration-warning="state == 'to_be_reviewed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_software_kanban" model="ir.ui.view">
+        <field name="name">ea.entity.software.kanban</field>
+        <field name="model">ea.entity.software</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bolder"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="ref" class="text-muted"/>
+                        <div class="mt-2"><field name="change_type" widget="badge"/></div>
+                        <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_software_search" model="ir.ui.view">
+        <field name="name">ea.entity.software.search</field>
+        <field name="model">ea.entity.software</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('code', 'ilike', self)]" string="Name"/>
+                <field name="ref"/>
+                <field name="tags_ids"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In-Review" name="filter_in_review" domain="[('state', '=', 'in_review')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="To Be Reviewed" name="filter_to_review" domain="[('state', '=', 'to_be_reviewed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ea_entity_software_form" model="ir.ui.view">
+        <field name="name">ea.entity.software.form</field>
+        <field name="model">ea.entity.software</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" string="Review" type="object" class="oe_highlight" invisible="state not in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_post" string="Post" type="object" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_set_status" string="Set Status" type="object" invisible="not id"/>
+                    <button name="action_new_version" string="New Version" type="object" invisible="not id"/>
+                    <field name="state_a" widget="statusbar" invisible="state == 'to_be_reviewed'"/>
+                    <field name="state_b" widget="statusbar" invisible="state != 'to_be_reviewed'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="need_review" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_changes" invisible="1"/>
+                    <div role="alert" class="alert alert-danger text-center" invisible="not need_review">Please be noted that any change to Name or Description or Change Description will set the record To Be Reviewed!</div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Idea" bg_color="text-bg-secondary" invisible="change_type != 'none' or not active"/>
+                    <widget name="web_ribbon" title="Planned" bg_color="text-bg-primary" invisible="change_type != 'new' or not active"/>
+                    <widget name="web_ribbon" title="Build" bg_color="text-bg-warning" invisible="change_type != 'change' or not active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="change_type != 'active' or not active"/>
+                    <widget name="web_ribbon" title="Maintain" bg_color="text-bg-info" invisible="change_type != 'maintain' or not active"/>
+                    <widget name="web_ribbon" title="Optimize" bg_color="text-bg-info" invisible="change_type != 'optimize' or not active"/>
+                    <widget name="web_ribbon" title="Sunset" bg_color="text-bg-danger" invisible="change_type != 'cancel' or not active"/>
+                    <widget name="web_ribbon" title="Retired" bg_color="text-bg-dark" invisible="change_type != 'old' or not active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_gap" icon="fa-ticket" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids_number" string="Gaps" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_open_ea_model_diagram" icon="fa-code-fork" string="View Flow" invisible="not id"/>
+                        <button class="oe_stat_button" type="object" name="action_new_version" icon="fa-clone" invisible="versions_count == 0">
+                            <field name="versions_count" string="Versions" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-3">
+                            <field name="ref" readonly="1" class="oe_inline"/>
+                            <field name="name" placeholder="e.g. Enter Your Entity Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="software_type"/>
+                            <field name="software_type_other"/>
+                            <field name="software_vendor"/>
+                            <field name="introduction_year"/>
+                            <field name="total_cost"/>
+                            <field name="annual_maintenance_cost"/>
+                            <field name="license_policy"/>
+                            <field name="license_policy_other"/>
+                            <field name="license_policy_number"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="change_type"/>
+                        </group>
+                        <group>
+                            <field name="transition_id"/>
+                            <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="type_id" options="{'no_create': True}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" widget="html" nolabel="1"/>
+                            <group invisible="not has_changes">
+                                <field name="change_description" widget="html" string="Change Reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Relations" name="relations">
+                            <separator string="Technology Components"/>
+                            <field name="technology_component_ids" nolabel="1"/>
+                        </page>
+                        <page string="Gaps" name="gaps" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids" nolabel="1"/>
+                        </page>
+                        <page string="Versions" name="versions" invisible="not version_parent_entity_id and not version_previous_entity_id and not version_next_entity_id and versions_count == 0">
+                            <group>
+                                <field name="version_parent_entity_id" readonly="1" invisible="not version_parent_entity_id"/>
+                                <field name="version_previous_entity_id" readonly="1" invisible="not version_previous_entity_id"/>
+                                <field name="version_next_entity_id" readonly="1" invisible="not version_next_entity_id"/>
+                            </group>
+                            <field name="version_entity_ids" readonly="1" nolabel="1">
+                                <list><field name="ref"/><field name="name"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_ea_entity_software" model="ir.actions.act_window">
+        <field name="name">Software</field>
+        <field name="res_model">ea.entity.software</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first record</p></field>
+    </record>
+    <record id="view_ea_entity_requirement_technology_list" model="ir.ui.view">
+        <field name="name">ea.entity.requirement.technology.list</field>
+        <field name="model">ea.entity.requirement.technology</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="change_type" widget="badge" optional="show"/>
+                <field name="transition_id" optional="hide"/>
+                <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_review'" decoration-success="state == 'posted'" decoration-warning="state == 'to_be_reviewed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ea_entity_requirement_technology_kanban" model="ir.ui.view">
+        <field name="name">ea.entity.requirement.technology.kanban</field>
+        <field name="model">ea.entity.requirement.technology</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bolder"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="ref" class="text-muted"/>
+                        <div class="mt-2"><field name="change_type" widget="badge"/></div>
+                        <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ea_entity_requirement_technology_search" model="ir.ui.view">
+        <field name="name">ea.entity.requirement.technology.search</field>
+        <field name="model">ea.entity.requirement.technology</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('code', 'ilike', self)]" string="Name"/>
+                <field name="ref"/>
+                <field name="tags_ids"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In-Review" name="filter_in_review" domain="[('state', '=', 'in_review')]"/>
+                <filter string="Posted" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="To Be Reviewed" name="filter_to_review" domain="[('state', '=', 'to_be_reviewed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Transition" name="group_transition" context="{'group_by': 'transition_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ea_entity_requirement_technology_form" model="ir.ui.view">
+        <field name="name">ea.entity.requirement.technology.form</field>
+        <field name="model">ea.entity.requirement.technology</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" string="Review" type="object" class="oe_highlight" invisible="state not in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_post" string="Post" type="object" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state in ('draft', 'to_be_reviewed')"/>
+                    <button name="action_set_status" string="Set Status" type="object" invisible="not id"/>
+                    <button name="action_new_version" string="New Version" type="object" invisible="not id"/>
+                    <field name="state_a" widget="statusbar" invisible="state == 'to_be_reviewed'"/>
+                    <field name="state_b" widget="statusbar" invisible="state != 'to_be_reviewed'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="need_review" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_changes" invisible="1"/>
+                    <div role="alert" class="alert alert-danger text-center" invisible="not need_review">Please be noted that any change to Name or Description or Change Description will set the record To Be Reviewed!</div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Idea" bg_color="text-bg-secondary" invisible="change_type != 'none' or not active"/>
+                    <widget name="web_ribbon" title="Planned" bg_color="text-bg-primary" invisible="change_type != 'new' or not active"/>
+                    <widget name="web_ribbon" title="Build" bg_color="text-bg-warning" invisible="change_type != 'change' or not active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="change_type != 'active' or not active"/>
+                    <widget name="web_ribbon" title="Maintain" bg_color="text-bg-info" invisible="change_type != 'maintain' or not active"/>
+                    <widget name="web_ribbon" title="Optimize" bg_color="text-bg-info" invisible="change_type != 'optimize' or not active"/>
+                    <widget name="web_ribbon" title="Sunset" bg_color="text-bg-danger" invisible="change_type != 'cancel' or not active"/>
+                    <widget name="web_ribbon" title="Retired" bg_color="text-bg-dark" invisible="change_type != 'old' or not active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_gap" icon="fa-ticket" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids_number" string="Gaps" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_open_ea_model_diagram" icon="fa-code-fork" string="View Flow" invisible="not id"/>
+                        <button class="oe_stat_button" type="object" name="action_new_version" icon="fa-clone" invisible="versions_count == 0">
+                            <field name="versions_count" string="Versions" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-3">
+                            <field name="ref" readonly="1" class="oe_inline"/>
+                            <field name="name" placeholder="e.g. Enter Your Entity Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="change_type"/>
+                        </group>
+                        <group>
+                            <field name="transition_id"/>
+                            <field name="tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="type_id" options="{'no_create': True}" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" widget="html" nolabel="1"/>
+                            <group invisible="not has_changes">
+                                <field name="change_description" widget="html" string="Change Reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Relations" name="relations">
+                            <separator string="Projects"/>
+                            <field name="project_ids" nolabel="1"/>
+                        </page>
+                        <page string="Gaps" name="gaps" invisible="change_type in ('active', 'cancel', 'old')">
+                            <field name="gap_ids" nolabel="1"/>
+                        </page>
+                        <page string="Versions" name="versions" invisible="not version_parent_entity_id and not version_previous_entity_id and not version_next_entity_id and versions_count == 0">
+                            <group>
+                                <field name="version_parent_entity_id" readonly="1" invisible="not version_parent_entity_id"/>
+                                <field name="version_previous_entity_id" readonly="1" invisible="not version_previous_entity_id"/>
+                                <field name="version_next_entity_id" readonly="1" invisible="not version_next_entity_id"/>
+                            </group>
+                            <field name="version_entity_ids" readonly="1" nolabel="1">
+                                <list><field name="ref"/><field name="name"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_ea_entity_requirement_technology" model="ir.actions.act_window">
+        <field name="name">Technology Requirements</field>
+        <field name="res_model">ea.entity.requirement.technology</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first record</p></field>
+    </record>
+</odoo>

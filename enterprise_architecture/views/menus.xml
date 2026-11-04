@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ea_root" name="Enterprise Architecture" sequence="40" web_icon="enterprise_architecture,static/description/icon.png" groups="group_ea_user"/>
+    <menuitem id="menu_ea_dashboard" name="Enterprise Architecture Dashboard" sequence="1" parent="menu_ea_root" action="action_ea_dashboard"/>
+    <menuitem id="menu_ea_reference" name="Reference Model" sequence="2" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_reference_components" name="Reference Model" sequence="1" parent="menu_ea_reference" action="action_ea_component"/>
+    <menuitem id="menu_ea_reference_diagram" name="Enterprise Architecture Model" sequence="2" parent="menu_ea_reference" action="action_ea_model_diagram"/>
+    <menuitem id="menu_ea_grp_strategy" name="Strategic Alignment" sequence="3" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_stakeholder" name="Stakeholders" sequence="1" parent="menu_ea_grp_strategy" action="action_ea_entity_stakeholder"/>
+    <menuitem id="menu_ea_driver" name="Drivers" sequence="2" parent="menu_ea_grp_strategy" action="action_ea_entity_driver"/>
+    <menuitem id="menu_ea_strategy" name="Strategy" sequence="3" parent="menu_ea_grp_strategy" action="action_ea_entity_strategy"/>
+    <menuitem id="menu_ea_goal" name="Strategic Goals" sequence="4" parent="menu_ea_grp_strategy" action="action_ea_entity_strategic_goal"/>
+    <menuitem id="menu_ea_dtgoal" name="Digital Transformation Goals" sequence="5" parent="menu_ea_grp_strategy" action="action_ea_entity_digital_transformation_goals"/>
+    <menuitem id="menu_ea_objective" name="Enterprise Architecture Goals" sequence="6" parent="menu_ea_grp_strategy" action="action_ea_entity_ea_objective"/>
+    <menuitem id="menu_ea_pillar" name="Pillars" sequence="7" parent="menu_ea_grp_strategy" action="action_ea_entity_pillar"/>
+    <menuitem id="menu_ea_measure" name="Indicators" sequence="8" parent="menu_ea_grp_strategy" action="action_ea_entity_measure"/>
+    <menuitem id="menu_ea_principle" name="Principles" sequence="9" parent="menu_ea_grp_strategy" action="action_ea_entity_principle"/>
+    <menuitem id="menu_ea_req_strategy" name="Strategic Requirements" sequence="10" parent="menu_ea_grp_strategy" action="action_ea_entity_requirement_strategy"/>
+    <menuitem id="menu_ea_grp_business" name="Business Architecture" sequence="4" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_org" name="Organization Unit" sequence="1" parent="menu_ea_grp_business" action="action_ea_entity_organization_unit"/>
+    <menuitem id="menu_ea_cap" name="Business Capabilities" sequence="2" parent="menu_ea_grp_business" action="action_ea_entity_business_capability"/>
+    <menuitem id="menu_ea_service" name="Business Services" sequence="3" parent="menu_ea_grp_business" action="action_ea_entity_business_service"/>
+    <menuitem id="menu_ea_process" name="Processes" sequence="4" parent="menu_ea_grp_business" action="action_ea_entity_process"/>
+    <menuitem id="menu_ea_role" name="Roles" sequence="5" parent="menu_ea_grp_business" action="action_ea_entity_role"/>
+    <menuitem id="menu_ea_actor" name="Job Titles" sequence="6" parent="menu_ea_grp_business" action="action_ea_entity_actor"/>
+    <menuitem id="menu_ea_pgroup" name="Process Groups" sequence="7" parent="menu_ea_grp_business" action="action_ea_entity_process_group"/>
+    <menuitem id="menu_ea_product" name="Products" sequence="8" parent="menu_ea_grp_business" action="action_ea_entity_product"/>
+    <menuitem id="menu_ea_models" name="Models" sequence="9" parent="menu_ea_grp_business" action="action_ea_entity_models"/>
+    <menuitem id="menu_ea_politics" name="Policies" sequence="10" parent="menu_ea_grp_business" action="action_ea_entity_politics"/>
+    <menuitem id="menu_ea_vchain" name="Value Chain" sequence="11" parent="menu_ea_grp_business" action="action_ea_entity_value_chain"/>
+    <menuitem id="menu_ea_vstream" name="Value Streams" sequence="12" parent="menu_ea_grp_business" action="action_ea_entity_value_stream"/>
+    <menuitem id="menu_ea_req_business" name="Business Requirements" sequence="13" parent="menu_ea_grp_business" action="action_ea_entity_requirement_business"/>
+    <menuitem id="menu_ea_grp_cx" name="Beneficiary Experience" sequence="5" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_step" name="Steps" sequence="1" parent="menu_ea_grp_cx" action="action_ea_entity_step"/>
+    <menuitem id="menu_ea_stage" name="Stages" sequence="2" parent="menu_ea_grp_cx" action="action_ea_entity_stage"/>
+    <menuitem id="menu_ea_journey" name="Beneficiary Journeys" sequence="3" parent="menu_ea_grp_cx" action="action_ea_entity_journey"/>
+    <menuitem id="menu_ea_persona" name="Personas" sequence="4" parent="menu_ea_grp_cx" action="action_ea_entity_persona"/>
+    <menuitem id="menu_ea_customer" name="Beneficiaries" sequence="5" parent="menu_ea_grp_cx" action="action_ea_entity_customer"/>
+    <menuitem id="menu_ea_req_bx" name="Beneficiary Experience Requirements" sequence="6" parent="menu_ea_grp_cx" action="action_ea_entity_beneficiary_experience_requirements"/>
+    <menuitem id="menu_ea_grp_application" name="Application Architecture" sequence="6" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_app" name="Applications" sequence="1" parent="menu_ea_grp_application" action="action_ea_entity_application"/>
+    <menuitem id="menu_ea_app_ui" name="User Interfaces" sequence="2" parent="menu_ea_grp_application" action="action_ea_entity_application_ui"/>
+    <menuitem id="menu_ea_app_comp" name="Application Components" sequence="3" parent="menu_ea_grp_application" action="action_ea_entity_application_component"/>
+    <menuitem id="menu_ea_tii" name="Technical Integration Interface" sequence="4" parent="menu_ea_grp_application" action="action_ea_entity_technical_integration_interface"/>
+    <menuitem id="menu_ea_req_app" name="Application Requirements" sequence="5" parent="menu_ea_grp_application" action="action_ea_entity_requirement_application"/>
+    <menuitem id="menu_ea_grp_data" name="Data Architecture" sequence="7" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_dentity" name="Data Entities" sequence="1" parent="menu_ea_grp_data" action="action_ea_entity_data_entity"/>
+    <menuitem id="menu_ea_vault" name="Data Vaults" sequence="2" parent="menu_ea_grp_data" action="action_ea_entity_data_vault"/>
+    <menuitem id="menu_ea_dattr" name="Data Attributes" sequence="3" parent="menu_ea_grp_data" action="action_ea_entity_data_attribute"/>
+    <menuitem id="menu_ea_req_data" name="Data Requirements" sequence="4" parent="menu_ea_grp_data" action="action_ea_entity_requirement_data"/>
+    <menuitem id="menu_ea_grp_technology" name="Technology Architecture" sequence="8" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_tservice" name="Technology Services" sequence="1" parent="menu_ea_grp_technology" action="action_ea_entity_technology_service"/>
+    <menuitem id="menu_ea_tcomp" name="Technology Components" sequence="2" parent="menu_ea_grp_technology" action="action_ea_entity_technology_component"/>
+    <menuitem id="menu_ea_hardware" name="Hardware" sequence="3" parent="menu_ea_grp_technology" action="action_ea_entity_hardware"/>
+    <menuitem id="menu_ea_software" name="Software" sequence="4" parent="menu_ea_grp_technology" action="action_ea_entity_software"/>
+    <menuitem id="menu_ea_req_tech" name="Technology Requirements" sequence="5" parent="menu_ea_grp_technology" action="action_ea_entity_requirement_technology"/>
+    <menuitem id="menu_ea_grp_security" name="Cybersecurity Architecture" sequence="9" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_sec_hw" name="Security Apparatus" sequence="1" parent="menu_ea_grp_security" action="action_ea_cybersecurity_security_apparatus"/>
+    <menuitem id="menu_ea_sec_sw" name="Security Software" sequence="2" parent="menu_ea_grp_security" action="action_ea_cybersecurity_security_software"/>
+    <menuitem id="menu_ea_sec_svc" name="Security Services" sequence="3" parent="menu_ea_grp_security" action="action_ea_cybersecurity_security_service"/>
+    <menuitem id="menu_ea_req_sec" name="Cybersecurity Requirements" sequence="4" parent="menu_ea_grp_security" action="action_ea_entity_cybersecurity_structure_requirements"/>
+    <menuitem id="menu_ea_grp_roadmap" name="Roadmap" sequence="10" parent="menu_ea_root"/>
+    <menuitem id="menu_ea_gap" name="Gaps" sequence="1" parent="menu_ea_grp_roadmap" action="action_ea_entity_gap"/>
+    <menuitem id="menu_ea_wpackage" name="Work Packages" sequence="2" parent="menu_ea_grp_roadmap" action="action_ea_entity_work_package"/>
+    <menuitem id="menu_ea_project" name="Projects" sequence="3" parent="menu_ea_grp_roadmap" action="action_ea_entity_project"/>
+    <menuitem id="menu_ea_initiative" name="Initiatives" sequence="4" parent="menu_ea_grp_roadmap" action="action_ea_entity_initiatives"/>
+    <menuitem id="menu_ea_transition" name="Transitions" sequence="5" parent="menu_ea_grp_roadmap" action="action_ea_transition"/>
+    <menuitem id="menu_ea_reports" name="Reports" sequence="11" parent="menu_ea_root"/>
+    <menuitem id="menu_report_landscape" name="Enterprise Architecture Components Landscape" sequence="1" parent="menu_ea_reports" action="action_report_landscape"/>
+    <menuitem id="menu_report_matrix" name="Relations Matrix Report" sequence="2" parent="menu_ea_reports" action="action_report_matrix"/>
+    <menuitem id="menu_report_improvements" name="Improvements Status by Level" sequence="3" parent="menu_ea_reports" action="action_report_improvements"/>
+    <menuitem id="menu_ea_general_model" name="General Model Report" sequence="4" parent="menu_ea_reports" action="action_ea_general_model"/>
+    <menuitem id="menu_ea_integrated" name="Integrated Enterprise Landscape" sequence="5" parent="menu_ea_reports" action="action_ea_integrated"/>
+    <menuitem id="menu_report_gap_analysis" name="Gap Analysis - Work Package" sequence="6" parent="menu_ea_reports" action="action_report_gap_analysis"/>
+    <menuitem id="menu_report_projects_goals" name="Digital Transformation Projects vs Goals and Indicators" sequence="7" parent="menu_ea_reports" action="action_report_projects_goals"/>
+    <menuitem id="menu_report_cap_service_app" name="Business Capabilities - Services - Applications" sequence="8" parent="menu_ea_reports" action="action_report_cap_service_app"/>
+    <menuitem id="menu_report_app_tech" name="Applications - Technology" sequence="9" parent="menu_ea_reports" action="action_report_app_tech"/>
+    <menuitem id="menu_report_cap_service" name="Business Capabilities - Services" sequence="10" parent="menu_ea_reports" action="action_report_cap_service"/>
+    <menuitem id="menu_report_data_classification" name="Data Entities Classification" sequence="11" parent="menu_ea_reports" action="action_report_data_classification"/>
+    <menuitem id="menu_report_data_attributes" name="Data Attributes per Data Entity" sequence="12" parent="menu_ea_reports" action="action_report_data_attributes"/>
+    <menuitem id="menu_report_tech_services" name="Technology Services Report" sequence="13" parent="menu_ea_reports" action="action_report_tech_services"/>
+    <menuitem id="menu_report_apps" name="Applications Report" sequence="14" parent="menu_ea_reports" action="action_report_apps"/>
+    <menuitem id="menu_report_capability_map" name="Business Capabilities Map" sequence="15" parent="menu_ea_reports" action="action_report_capability_map"/>
+    <menuitem id="menu_report_org_structure" name="Organizational Structure" sequence="16" parent="menu_ea_reports" action="action_report_org_structure"/>
+    <menuitem id="menu_report_current" name="Current State Report" sequence="17" parent="menu_ea_reports" action="action_report_current"/>
+    <menuitem id="menu_report_future" name="Future State Report" sequence="18" parent="menu_ea_reports" action="action_report_future"/>
+    <menuitem id="menu_report_compare_state" name="Current vs Future by Status" sequence="19" parent="menu_ea_reports" action="action_report_compare_state"/>
+    <menuitem id="menu_report_compare_phase" name="Current vs Future by Phase" sequence="20" parent="menu_ea_reports" action="action_report_compare_phase"/>
+    <menuitem id="menu_report_phases" name="Elements across Phases" sequence="21" parent="menu_ea_reports" action="action_report_phases"/>
+    <menuitem id="menu_report_gaps" name="Gaps Report" sequence="22" parent="menu_ea_reports" action="action_report_gaps"/>
+    <menuitem id="menu_report_gap_packages" name="Gaps and Work Packages" sequence="23" parent="menu_ea_reports" action="action_report_gap_packages"/>
+    <menuitem id="menu_report_projects_follow" name="Projects Follow-up" sequence="24" parent="menu_ea_reports" action="action_report_projects_follow"/>
+    <menuitem id="menu_ea_settings" name="Settings" sequence="100" parent="menu_ea_root" groups="group_ea_manager"/>
+    <menuitem id="menu_ea_settings_general" name="General Settings" sequence="1" parent="menu_ea_settings"/>
+    <menuitem id="menu_ea_settings_general_form" name="Settings" sequence="1" parent="menu_ea_settings_general" action="action_ea_settings"/>
+    <menuitem id="menu_ea_settings_customers" name="Beneficiaries" sequence="2" parent="menu_ea_settings_general" action="action_ea_entity_customer"/>
+    <menuitem id="menu_ea_settings_documents" name="Enterprise Architecture Documents" sequence="3" parent="menu_ea_settings_general" action="action_ea_documents"/>
+    <menuitem id="menu_ea_settings_levels" name="Levels" sequence="4" parent="menu_ea_settings_general" action="action_ea_layer"/>
+    <menuitem id="menu_ea_settings_channels" name="Channels" sequence="5" parent="menu_ea_settings_general" action="action_ea_channel"/>
+    <menuitem id="menu_ea_settings_types" name="Element Types" sequence="6" parent="menu_ea_settings_general" action="action_ea_entity_type"/>
+    <menuitem id="menu_ea_settings_vendors" name="Service Providers" sequence="7" parent="menu_ea_settings_general" action="action_ea_vendor"/>
+    <menuitem id="menu_ea_settings_components" name="Components Settings" sequence="2" parent="menu_ea_settings"/>
+    <menuitem id="menu_ea_settings_base" name="Reference Model" sequence="1" parent="menu_ea_settings_components" action="action_ea_entity_base"/>
+    <menuitem id="menu_ea_settings_ctypes" name="Component Types" sequence="2" parent="menu_ea_settings_components" action="action_ea_component_type"/>
+    <menuitem id="menu_ea_settings_crelations" name="Component Relations" sequence="3" parent="menu_ea_settings_components" action="action_ea_component_relation"/>
+    <menuitem id="menu_ea_settings_apps" name="Applications Settings" sequence="3" parent="menu_ea_settings"/>
+    <menuitem id="menu_ea_settings_languages" name="Programming Languages" sequence="1" parent="menu_ea_settings_apps" action="action_ea_language"/>
+    <menuitem id="menu_ea_settings_frameworks" name="Development Frameworks" sequence="2" parent="menu_ea_settings_apps" action="action_ea_framework"/>
+    <menuitem id="menu_ea_settings_tags" name="Tags" sequence="4" parent="menu_ea_settings_components" action="action_ea_tags"/>
+</odoo>

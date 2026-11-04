@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="enterprise_architecture.Dashboard">
+        <div class="o_action o_ea_dashboard overflow-auto p-3">
+            <t t-if="state.loading"><div class="text-center text-muted p-5"><i class="fa fa-spinner fa-spin"/></div></t>
+            <t t-else="">
+                <h3 class="mb-3" t-esc="state.data.titles.heading"/>
+                <div class="o_ea_kpis">
+                    <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.model">
+                        <div class="o_ea_kpi" t-att-style="'background:' + kpi.color" t-on-click="() => this.openModel(kpi)">
+                            <div class="o_ea_kpi_label" t-esc="kpi.label"/>
+                            <div class="o_ea_kpi_value" t-esc="kpi.value"/>
+                        </div>
+                    </t>
+                </div>
+                <div class="o_ea_gauges">
+                    <t t-foreach="state.data.gauges" t-as="gauge" t-key="gauge_index">
+                        <div class="o_ea_card">
+                            <div class="o_ea_card_title" t-esc="gauge.label"/>
+                            <div class="o_ea_gauge_value"><t t-esc="gauge.value"/>%</div>
+                            <div class="o_ea_bar_track"><div class="o_ea_bar_fill" t-att-style="'width:' + gauge.value + '%'"/></div>
+                        </div>
+                    </t>
+                </div>
+                <div class="o_ea_charts">
+                    <t t-foreach="['layers', 'gaps', 'goals', 'projects']" t-as="section" t-key="section">
+                        <div class="o_ea_card">
+                            <div class="o_ea_card_title" t-esc="state.data.titles[section]"/>
+                            <t t-if="!state.data[section].length"><div class="text-muted" t-esc="state.data.titles.empty"/></t>
+                            <t t-foreach="state.data[section]" t-as="row" t-key="row_index">
+                                <div class="o_ea_row">
+                                    <div class="o_ea_row_label" t-esc="row.label"/>
+                                    <div class="o_ea_bar_track">
+                                        <div class="o_ea_bar_fill" t-att-style="'width:' + row.pct + '%;background:' + row.color"/>
+                                    </div>
+                                    <div class="o_ea_row_value"><t t-esc="row.count"/><t t-if="row.share !== undefined"> (<t t-esc="row.share"/>%)</t></div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
