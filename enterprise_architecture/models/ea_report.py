@@ -190,3 +190,65 @@ class EaDashboard(models.AbstractModel):
                 'heading': str(_('Enterprise Architecture Dashboard')),
             },
         }
+
+    @api.model
+    def get_model_map(self):
+        """Reference model: layers > components, with the relations defined between components."""
+        env = self.env
+        env.flush_all()
+        layers = env['ea.layer'].search([])
+        comps = env['ea.component'].search([])
+        rels = env['ea.component.relation'].search([])
+        out_count, in_count = {}, {}
+        for rel in rels:
+            out_count[rel.source_type.id] = out_count.get(rel.source_type.id, 0) + 1
+            in_count[rel.dest_type.id] = in_count.get(rel.dest_type.id, 0) + 1
+        components, total = [], 0
+        for comp in comps:
+            model = comp.data_model_name
+            count = env[model].search_count([]) if model and model in env else 0
+            total += count
+            components.append({
+                'id': comp.id, 'name': comp.name, 'model': model, 'count': count,
+                'layer': comp.layer_id.name, 'layer_id': comp.layer_id.id,
+                'color': comp.background_color or '#337ab7', 'font_color': comp.font_color or '#fff',
+                'out_count': out_count.get(comp.id, 0), 'in_count': in_count.get(comp.id, 0),
+            })
+        layer_of = {c['id']: c['layer_id'] for c in components}
+        matrix = {}
+        for rel in rels:
+            key = '%s_%s' % (layer_of.get(rel.source_type.id), layer_of.get(rel.dest_type.id))
+            matrix[key] = matrix.get(key, 0) + 1
+        layer_rows = []
+        for layer in layers:
+            ids = [c['id'] for c in sorted(
+                (c for c in components if c['layer_id'] == layer.id),
+                key=lambda c: (comps.browse(c['id']).sequence, c['id']))]
+            layer_rows.append({'id': layer.id, 'name': layer.name, 'color': layer.background_color or '#66c2ff',
+                               'font_color': layer.font_color or '#141414', 'components': ids})
+        return {
+            'layers': [l for l in layer_rows if l['components']],
+            'components': components,
+            'relations': [{'id': r.id, 'name': r.name, 'source': r.source_type.id, 'dest': r.dest_type.id}
+                          for r in rels],
+            'matrix': matrix,
+            'total_records': total,
+            'titles': {
+                'heading': str(_('Reference Model and Component Relations')),
+                'view_map': str(_('Relations Map')),
+                'view_matrix': str(_('Layer Matrix')),
+                'view_list': str(_('Relations List')),
+                'components': str(_('components')),
+                'relations': str(_('relations')),
+                'records': str(_('records')),
+                'hint': str(_('Click a component to highlight its relations; double-click to open its records.')),
+                'open': str(_('Open records')),
+                'outgoing': str(_('Outgoing Relations')),
+                'incoming': str(_('Incoming Relations')),
+                'matrix_title': str(_('Number of relations between layers (from row to column)')),
+                'matrix_hint': str(_('Rows are the source layer and columns the destination layer.')),
+                'source': str(_('Source Component')),
+                'relation': str(_('Relation')),
+                'dest': str(_('Destination Component')),
+            },
+        }

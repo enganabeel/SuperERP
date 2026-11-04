@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 10:49+0000\n"
-"PO-Revision-Date: 2026-11-04 10:49+0000\n"
+"POT-Creation-Date: 2026-11-04 12:11+0000\n"
+"PO-Revision-Date: 2026-11-04 12:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -1596,6 +1596,14 @@ msgstr "خدمات الأعمال الفرعية"
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_strategic_goal_form
 msgid "Child Strategic Goals"
 msgstr "الأهداف الاستراتيجية الفرعية"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid ""
+"Click a component to highlight its relations; double-click to open its "
+"records."
+msgstr "اضغط على المكون لإبراز علاقاته، واضغط مرتين لفتح سجلاته."
 
 #. module: enterprise_architecture
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_flow_wizard_form
@@ -4792,6 +4800,8 @@ msgid "In-Review"
 msgstr "قيد المراجعة"
 
 #. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_component__incoming_rel_ids
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_component_form
 msgid "Incoming Relations"
@@ -5244,6 +5254,12 @@ msgstr "حدث الاطلاق"
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_report_search
 msgid "Layer"
 msgstr "المستوى"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Layer Matrix"
+msgstr "مصفوفة المستويات"
 
 #. module: enterprise_architecture
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_cybersecurity_security_apparatus__layer_sequence
@@ -6780,6 +6796,12 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التوصيل"
 
 #. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Number of relations between layers (from row to column)"
+msgstr "عدد العلاقات بين المستويات (من الصف إلى العمود)"
+
+#. module: enterprise_architecture
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_entity_application__users_number
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_entity_application_component__users_number
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_entity_application_info__users_number
@@ -6849,6 +6871,12 @@ msgstr "جارى التنفيذ"
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_report_list
 msgid "Open"
 msgstr "فتح"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Open records"
+msgstr "فتح السجلات"
 
 #. module: enterprise_architecture
 #: model:ir.model.fields.selection,name:enterprise_architecture.selection__ea_entity_software__software_type__1
@@ -7100,6 +7128,8 @@ msgid "Outdoor"
 msgstr "خارجي"
 
 #. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_component__outgoing_rel_ids
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_component_form
 msgid "Outgoing Relations"
@@ -8356,6 +8386,18 @@ msgid "Reference Model Elements"
 msgstr "النموذج التعريفي"
 
 #. module: enterprise_architecture
+#: model:ir.actions.client,name:enterprise_architecture.action_ea_model_map
+#: model:ir.ui.menu,name:enterprise_architecture.menu_ea_reference_map
+msgid "Reference Model Relations Map"
+msgstr "خريطة علاقات النموذج التعريفي"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Reference Model and Component Relations"
+msgstr "النموذج التعريفي وعلاقات المكونات"
+
+#. module: enterprise_architecture
 #: model:ir.model.fields,field_description:enterprise_architecture.field_ea_gap_entity__entity
 msgid "Related Component"
 msgstr "المكون المرتبط"
@@ -8456,6 +8498,18 @@ msgstr "العلاقة"
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_work_package_form
 msgid "Relations"
 msgstr "العلاقات"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Relations List"
+msgstr "قائمة العلاقات"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Relations Map"
+msgstr "خريطة العلاقات"
 
 #. module: enterprise_architecture
 #: model:ir.actions.act_window,name:enterprise_architecture.action_report_matrix
@@ -8820,6 +8874,12 @@ msgstr "الأدوار"
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_process_form
 msgid "Roles"
 msgstr "الأدوار"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "Rows are the source layer and columns the destination layer."
+msgstr "الصفوف تمثل المستوى المصدر والأعمدة المستوى الوجهة."
 
 #. module: enterprise_architecture
 #: model:ir.model.fields.selection,name:enterprise_architecture.selection__ea_entity_hardware__hardware_detailed_type_storage__storage_1
@@ -10982,6 +11042,12 @@ msgid "You cannot create recursive hierarchies."
 msgstr "لا يمكن إنشاء هرمية متداخلة."
 
 #. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "components"
+msgstr "مكون"
+
+#. module: enterprise_architecture
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_cybersecurity_security_apparatus_form
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_cybersecurity_security_service_form
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_cybersecurity_security_software_form
@@ -11035,3 +11101,15 @@ msgstr "لا يمكن إنشاء هرمية متداخلة."
 #: model_terms:ir.ui.view,arch_db:enterprise_architecture.view_ea_entity_work_package_form
 msgid "e.g. Enter Your Entity Name"
 msgstr ""
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "records"
+msgstr "سجل"
+
+#. module: enterprise_architecture
+#. odoo-python
+#: code:addons/enterprise_architecture/models/ea_report.py:0
+msgid "relations"
+msgstr "علاقة"

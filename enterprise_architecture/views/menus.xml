@@ -4,6 +4,7 @@
     <menuitem id="menu_ea_dashboard" name="Enterprise Architecture Dashboard" sequence="1" parent="menu_ea_root" action="action_ea_dashboard"/>
     <menuitem id="menu_ea_reference" name="Reference Model" sequence="2" parent="menu_ea_root"/>
     <menuitem id="menu_ea_reference_components" name="Reference Model" sequence="1" parent="menu_ea_reference" action="action_ea_component"/>
+    <menuitem id="menu_ea_reference_map" name="Reference Model Relations Map" sequence="2" parent="menu_ea_reference" action="action_ea_model_map"/>
     <menuitem id="menu_ea_reference_diagram" name="Enterprise Architecture Model" sequence="2" parent="menu_ea_reference" action="action_ea_model_diagram"/>
     <menuitem id="menu_ea_grp_strategy" name="Strategic Alignment" sequence="3" parent="menu_ea_root"/>
     <menuitem id="menu_ea_stakeholder" name="Stakeholders" sequence="1" parent="menu_ea_grp_strategy" action="action_ea_entity_stakeholder"/>

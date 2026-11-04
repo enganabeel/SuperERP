@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="enterprise_architecture.ModelMap">
+        <div class="o_action o_ea_map overflow-auto p-3" t-ref="root">
+            <t t-if="state.loading"><div class="text-center text-muted p-5"><i class="fa fa-spinner fa-spin"/></div></t>
+            <t t-else="">
+                <div class="o_ea_map_head">
+                    <h3 class="mb-0" t-esc="state.data.titles.heading"/>
+                    <div class="o_ea_map_tabs">
+                        <button t-attf-class="btn btn-sm #{state.view == 'map' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setView('map')" t-esc="state.data.titles.view_map"/>
+                        <button t-attf-class="btn btn-sm #{state.view == 'matrix' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setView('matrix')" t-esc="state.data.titles.view_matrix"/>
+                        <button t-attf-class="btn btn-sm #{state.view == 'list' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setView('list')" t-esc="state.data.titles.view_list"/>
+                    </div>
+                </div>
+                <div class="o_ea_map_stats">
+                    <span class="o_ea_chip"><b t-esc="state.data.components.length"/> <t t-esc="state.data.titles.components"/></span>
+                    <span class="o_ea_chip"><b t-esc="state.data.relations.length"/> <t t-esc="state.data.titles.relations"/></span>
+                    <span class="o_ea_chip"><b t-esc="state.data.total_records"/> <t t-esc="state.data.titles.records"/></span>
+                    <span class="text-muted ms-2" t-if="state.view == 'map'" t-esc="state.data.titles.hint"/>
+                </div>
+
+                <t t-if="state.view == 'map'">
+                    <div class="o_ea_map_layout">
+                        <div class="o_ea_map_canvas">
+                            <svg class="o_ea_map_svg" t-att-width="state.w" t-att-height="state.h">
+                                <defs>
+                                    <marker id="ea_arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                        <path d="M0,0 L10,5 L0,10 z" fill="#5b6b8c"/>
+                                    </marker>
+                                </defs>
+                                <t t-foreach="state.paths" t-as="p" t-key="p_index">
+                                    <path t-att-d="p.d" fill="none" t-att-class="'o_ea_edge ' + (state.selected ? 'o_ea_edge_on' : '')" marker-end="url(#ea_arrow)"><title t-esc="comps[p.rel.source].name + ' — ' + p.rel.name + ' → ' + comps[p.rel.dest].name"/></path>
+                                    <text t-if="state.selected" t-att-x="p.lx" t-att-y="p.ly" class="o_ea_edge_label" text-anchor="middle" t-esc="p.rel.name"/>
+                                </t>
+                            </svg>
+                            <t t-foreach="state.data.layers" t-as="layer" t-key="layer.id">
+                                <div class="o_ea_map_layer">
+                                    <div class="o_ea_map_layer_name" t-att-style="'background:' + layer.color + ';color:' + layer.font_color" t-esc="layer.name"/>
+                                    <div class="o_ea_map_layer_body">
+                                        <t t-foreach="layer.components" t-as="cid" t-key="cid">
+                                            <t t-set="c" t-value="comps[cid]"/>
+                                            <div t-att-data-comp="c.id"
+                                                 t-attf-class="o_ea_node #{state.selected == c.id ? 'o_ea_node_sel' : ''} #{isLinked(c.id) ? '' : 'o_ea_node_dim'}"
+                                                 t-att-style="'background:' + c.color + ';color:' + c.font_color"
+                                                 t-on-click="() => this.select(c.id)"
+                                                 t-on-dblclick="() => this.openRecords(c)">
+                                                <div class="o_ea_node_name" t-esc="c.name"/>
+                                                <div class="o_ea_node_meta"><t t-esc="c.count"/> · <i class="fa fa-long-arrow-right"/> <t t-esc="c.out_count"/> · <i class="fa fa-long-arrow-left"/> <t t-esc="c.in_count"/></div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="o_ea_map_side" t-if="selectedInfo">
+                            <div class="o_ea_card">
+                                <div class="o_ea_card_title" t-esc="selectedInfo.comp.name"/>
+                                <div class="text-muted mb-2"><t t-esc="selectedInfo.comp.layer"/> · <t t-esc="selectedInfo.comp.count"/> <t t-esc="state.data.titles.records"/></div>
+                                <button class="btn btn-sm btn-primary mb-3" t-on-click="() => this.openRecords(selectedInfo.comp)" t-esc="state.data.titles.open"/>
+                                <div class="fw-bold" t-esc="state.data.titles.outgoing"/>
+                                <t t-if="!selectedInfo.outgoing.length"><div class="text-muted mb-2">—</div></t>
+                                <ul class="o_ea_rel_list">
+                                    <li t-foreach="selectedInfo.outgoing" t-as="r" t-key="r.id">
+                                        <span class="o_ea_verb" t-esc="r.name"/> <i class="fa fa-long-arrow-right"/>
+                                        <a href="#" t-on-click.prevent="() => this.select(r.dest)" t-esc="comps[r.dest].name"/>
+                                    </li>
+                                </ul>
+                                <div class="fw-bold" t-esc="state.data.titles.incoming"/>
+                                <t t-if="!selectedInfo.incoming.length"><div class="text-muted">—</div></t>
+                                <ul class="o_ea_rel_list">
+                                    <li t-foreach="selectedInfo.incoming" t-as="r" t-key="r.id">
+                                        <a href="#" t-on-click.prevent="() => this.select(r.source)" t-esc="comps[r.source].name"/>
+                                        <i class="fa fa-long-arrow-right"/> <span class="o_ea_verb" t-esc="r.name"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-if="state.view == 'matrix'">
+                    <div class="o_ea_card o_ea_matrix_wrap">
+                        <div class="o_ea_card_title" t-esc="state.data.titles.matrix_title"/>
+                        <table class="o_ea_matrix">
+                            <thead><tr><th/><t t-foreach="state.data.layers" t-as="l" t-key="l.id"><th t-esc="l.name"/></t></tr></thead>
+                            <tbody>
+                                <tr t-foreach="state.data.layers" t-as="from" t-key="from.id">
+                                    <th t-esc="from.name"/>
+                                    <td t-foreach="state.data.layers" t-as="to" t-key="to.id"
+                                        t-att-class="state.data.matrix[from.id + '_' + to.id] ? 'o_ea_cell_on' : ''"
+                                        t-att-style="state.data.matrix[from.id + '_' + to.id] ? 'opacity:' + (0.35 + Math.min(state.data.matrix[from.id + '_' + to.id], 12) / 18) : ''"
+                                        t-esc="state.data.matrix[from.id + '_' + to.id] || ''"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="text-muted mt-2" t-esc="state.data.titles.matrix_hint"/>
+                    </div>
+                </t>
+
+                <t t-if="state.view == 'list'">
+                    <div class="o_ea_card">
+                        <table class="table table-sm table-striped o_ea_rel_table">
+                            <thead><tr>
+                                <th t-esc="state.data.titles.source"/><th/><th t-esc="state.data.titles.relation"/><th/><th t-esc="state.data.titles.dest"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="state.data.relations" t-as="r" t-key="r.id">
+                                    <td><span class="o_ea_pill" t-att-style="'background:' + comps[r.source].color + ';color:' + comps[r.source].font_color" t-esc="comps[r.source].name"/> <small class="text-muted" t-esc="comps[r.source].layer"/></td>
+                                    <td><i class="fa fa-long-arrow-right"/></td>
+                                    <td class="fw-bold" t-esc="r.name"/>
+                                    <td><i class="fa fa-long-arrow-right"/></td>
+                                    <td><span class="o_ea_pill" t-att-style="'background:' + comps[r.dest].color + ';color:' + comps[r.dest].font_color" t-esc="comps[r.dest].name"/> <small class="text-muted" t-esc="comps[r.dest].layer"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

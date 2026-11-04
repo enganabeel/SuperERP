@@ -37,7 +37,10 @@
         "web.assets_backend": [
             "enterprise_architecture/static/src/dashboard/dashboard.js",
             "enterprise_architecture/static/src/dashboard/dashboard.xml",
-            "enterprise_architecture/static/src/dashboard/dashboard.css"
+            "enterprise_architecture/static/src/dashboard/dashboard.css",
+            "enterprise_architecture/static/src/model_map/model_map.js",
+            "enterprise_architecture/static/src/model_map/model_map.xml",
+            "enterprise_architecture/static/src/model_map/model_map.css"
         ]
     },
     "application": True,

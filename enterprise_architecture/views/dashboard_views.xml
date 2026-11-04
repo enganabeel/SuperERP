@@ -5,6 +5,11 @@
         <field name="tag">ea_dashboard</field>
     </record>
 
+    <record id="action_ea_model_map" model="ir.actions.client">
+        <field name="name">Reference Model Relations Map</field>
+        <field name="tag">ea_model_map</field>
+    </record>
+
     <record id="view_ea_layer_graph_wizard_form" model="ir.ui.view">
         <field name="name">ea.layer.graph.wizard.form</field>
         <field name="model">ea.layer.graph.wizard</field>
