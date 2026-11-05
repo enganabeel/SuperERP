@@ -34,9 +34,9 @@
                                 </t>
                             </svg>
                             <t t-foreach="state.data.layers" t-as="layer" t-key="layer.id">
-                                <div class="o_ea_map_layer">
+                                <div class="o_ea_map_layer" t-att-style="'border-color:' + layer.color">
                                     <div class="o_ea_map_layer_name" t-att-style="'background:' + layer.color + ';color:' + layer.font_color" t-esc="layer.name"/>
-                                    <div class="o_ea_map_layer_body">
+                                    <div class="o_ea_map_layer_body" t-att-style="'background:' + layer.color + '14'">
                                         <t t-foreach="layer.components" t-as="cid" t-key="cid">
                                             <t t-set="c" t-value="comps[cid]"/>
                                             <div t-att-data-comp="c.id"

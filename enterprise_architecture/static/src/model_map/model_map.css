@@ -13,7 +13,7 @@
 .o_ea_map_layer_name { flex: 0 0 120px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; padding: 8px; border-radius: 7px 0 0 7px; }
 [dir="rtl"] .o_ea_map_layer_name { border-radius: 0 7px 7px 0; }
 .o_ea_map_layer_body { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; }
-.o_ea_node { min-width: 130px; max-width: 190px; padding: 6px 10px; border-radius: 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: opacity .15s, transform .1s; position: relative; z-index: 3; }
+.o_ea_node { min-width: 130px; max-width: 190px; padding: 6px 10px; border-radius: 6px; text-align: center; cursor: pointer; border: 2px solid rgba(0,0,0,.12); transition: opacity .15s, transform .1s; position: relative; z-index: 3; }
 .o_ea_node:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .o_ea_node_name { font-weight: 600; font-size: 13px; line-height: 1.25; }
 .o_ea_node_meta { font-size: 11px; opacity: .85; }

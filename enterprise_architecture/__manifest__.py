@@ -19,6 +19,7 @@
         "data/ea_component_data.xml",
         "data/ea_entity_type_data.xml",
         "data/ea_relation_data.xml",
+        "data/ea_color_data.xml",
         "views/strategy_views.xml",
         "views/business_views.xml",
         "views/cx_views.xml",
@@ -40,7 +41,8 @@
             "enterprise_architecture/static/src/dashboard/dashboard.css",
             "enterprise_architecture/static/src/model_map/model_map.js",
             "enterprise_architecture/static/src/model_map/model_map.xml",
-            "enterprise_architecture/static/src/model_map/model_map.css"
+            "enterprise_architecture/static/src/model_map/model_map.css",
+            "enterprise_architecture/static/src/navbar_fix.js"
         ]
     },
     "application": True,

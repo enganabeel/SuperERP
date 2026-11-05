@@ -205,11 +205,19 @@ class EaEntityFlowWizard(models.TransientModel):
         for wiz in self:
             wiz.flow_html = wiz._build_flow()
 
+    def _component_of(self, model_name):
+        return self.env['ea.component'].search([('data_model_name', '=', model_name)], limit=1)
+
     def _build_flow(self):
         self.ensure_one()
-        record = self.env[self.res_model].browse(self.res_id).exists()
+        env = self.env
+        record = env[self.res_model].browse(self.res_id).exists()
         if not record:
             return Markup('')
+        comp = self._component_of(self.res_model)
+        relations = {}
+        for rel in env['ea.component.relation'].search([('source_type', '=', comp.id)] if comp else [('id', '=', 0)]):
+            relations.setdefault(rel.dest_type.id, []).append(rel.name)
         groups = []
         for fname, field in record._fields.items():
             if (fname in _FLOW_SKIP or field.type not in ('many2one', 'many2many', 'one2many')
@@ -218,21 +226,68 @@ class EaEntityFlowWizard(models.TransientModel):
             related = record[fname]
             if not related:
                 continue
-            groups.append((field.string, related[:25], len(related)))
-        box = ('display:inline-block;margin:3px;padding:4px 10px;border:1px solid #337ab7;'
-               'border-radius:4px;background:#eef6fc;font-size:12px;')
-        parts = [Markup(
-            '<div style="padding:10px;text-align:center"><div style="display:inline-block;padding:10px 24px;'
-            'background:#337ab7;color:#fff;border-radius:6px;font-weight:bold;font-size:15px">%s %s</div></div>'
-        ) % (escape(record.ref or ''), escape(record.display_name or ''))]
+            gcomp = self._component_of(field.comodel_name)
+            groups.append({
+                'label': field.string, 'recs': related[:25], 'total': len(related),
+                'bg': (gcomp.background_color if gcomp else None) or '#DCE6F2',
+                'fg': (gcomp.font_color if gcomp else None) or '#1F2933',
+                'verb': ' / '.join(relations.get(gcomp.id, [])) if gcomp else '',
+                'comp': gcomp.name if gcomp else '',
+            })
+        layer = comp.layer_id if comp else env['ea.layer']
+        lbg = layer.background_color or '#9FB8D6'
+        lfg = layer.font_color or '#1F2933'
+        state_label = dict(record._fields['state']._description_selection(env)).get(record.state, '')
+        css = Markup(
+            '<style>.o_ea_flow{font-family:inherit;padding:6px 4px 14px}'
+            '.o_ea_flow_center{display:flex;flex-direction:column;align-items:center}'
+            '.o_ea_flow_node{min-width:260px;max-width:90%;padding:14px 28px;border-radius:12px;text-align:center;'
+            'box-shadow:0 2px 8px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.1)}'
+            '.o_ea_flow_ref{font-size:12px;opacity:.75;letter-spacing:.3px}'
+            '.o_ea_flow_name{font-size:20px;font-weight:700;line-height:1.35;margin:2px 0 6px}'
+            '.o_ea_flow_meta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px}'
+            '.o_ea_flow_meta span{background:rgba(255,255,255,.55);border-radius:10px;padding:1px 10px}'
+            '.o_ea_flow_stem{width:2px;height:22px;background:#B8C2CF}'
+            '.o_ea_flow_groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;'
+            'margin-top:0;padding-top:10px}'
+            '.o_ea_flow_card{position:relative;border:1px solid #DDE3EA;border-radius:10px;background:#fff;overflow:hidden;'
+            'box-shadow:0 1px 3px rgba(0,0,0,.06)}'
+            '.o_ea_flow_head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;'
+            'font-weight:700;font-size:14px}'
+            '.o_ea_flow_count{background:rgba(255,255,255,.65);border-radius:10px;padding:0 9px;font-size:12px}'
+            '.o_ea_flow_verb{padding:3px 12px 0;font-size:11px;color:#6B7785}'
+            '.o_ea_flow_chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 12px}'
+            '.o_ea_flow_chip{padding:3px 11px;border-radius:14px;font-size:13px;border:1px solid rgba(0,0,0,.1)}'
+            '.o_ea_flow_empty{text-align:center;color:#6B7785;margin-top:16px}</style>')
+        parts = [css, Markup('<div class="o_ea_flow"><div class="o_ea_flow_center">')]
+        parts.append(Markup(
+            '<div class="o_ea_flow_node" style="background:%s;color:%s"><div class="o_ea_flow_ref">%s</div>'
+            '<div class="o_ea_flow_name">%s</div><div class="o_ea_flow_meta">%s%s%s</div></div>')
+            % (escape(lbg), escape(lfg), escape(record.ref or ''), escape(record.display_name or ''),
+               Markup('<span>%s</span>') % escape(layer.name) if layer else Markup(''),
+               Markup('<span>%s</span>') % escape(comp.name) if comp else Markup(''),
+               Markup('<span>%s</span>') % escape(state_label) if state_label else Markup('')))
+        if groups:
+            parts.append(Markup('<div class="o_ea_flow_stem"></div>'))
+        parts.append(Markup('</div>'))
         if not groups:
-            parts.append(Markup('<p class="text-muted text-center">%s</p>') % _('No related elements.'))
-        for label, recs, total in groups:
-            items = Markup('').join(Markup('<span style="%s">%s</span>') % (box, escape(r.display_name or ''))
-                                    for r in recs)
-            more = Markup(' <span class="text-muted">+%s</span>') % (total - len(recs)) if total > len(recs) else ''
-            parts.append(Markup('<div style="margin:6px 0"><strong>%s (%s)</strong><div>%s%s</div></div>')
-                         % (escape(label), total, items, more))
+            parts.append(Markup('<p class="o_ea_flow_empty">%s</p>') % _('No related elements.'))
+        else:
+            parts.append(Markup('<div class="o_ea_flow_groups">'))
+            for g in groups:
+                chips = Markup('').join(
+                    Markup('<span class="o_ea_flow_chip" style="background:%s;color:%s">%s</span>')
+                    % (escape(g['bg']), escape(g['fg']), escape(r.display_name or '')) for r in g['recs'])
+                more = (Markup('<span class="o_ea_flow_chip" style="background:#F1F3F6;color:#6B7785">+%s</span>')
+                        % (g['total'] - len(g['recs']))) if g['total'] > len(g['recs']) else Markup('')
+                verb = Markup('<div class="o_ea_flow_verb">%s</div>') % escape(g['verb']) if g['verb'] else Markup('')
+                parts.append(Markup(
+                    '<div class="o_ea_flow_card"><div class="o_ea_flow_head" style="background:%s;color:%s">'
+                    '<span>%s</span><span class="o_ea_flow_count">%s</span></div>%s'
+                    '<div class="o_ea_flow_chips">%s%s</div></div>')
+                    % (escape(g['bg']), escape(g['fg']), escape(g['label']), g['total'], verb, chips, more))
+            parts.append(Markup('</div>'))
+        parts.append(Markup('</div>'))
         return Markup('').join(parts)
 
 

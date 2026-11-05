@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="layer_global" model="ea.layer">
+            <field name="background_color">#C9AE87</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_principle" model="ea.component">
+            <field name="background_color">#DDBCAC</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_gap" model="ea.component">
+            <field name="background_color">#E3D2C4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_wpackage" model="ea.component">
+            <field name="background_color">#E4D1B4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_project" model="ea.component">
+            <field name="background_color">#EAE2CD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_initiative" model="ea.component">
+            <field name="background_color">#DAD3A4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_strategy" model="ea.layer">
+            <field name="background_color">#A087C9</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_stakeholder" model="ea.component">
+            <field name="background_color">#B1ACDD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_driver" model="ea.component">
+            <field name="background_color">#C9C4E3</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_strategy" model="ea.component">
+            <field name="background_color">#BFB4E4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_goal" model="ea.component">
+            <field name="background_color">#D6CDEA</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_dtgoal" model="ea.component">
+            <field name="background_color">#B8A4DA</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_objective" model="ea.component">
+            <field name="background_color">#CFC1E2</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_pillar" model="ea.component">
+            <field name="background_color">#C5A8E1</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_measure" model="ea.component">
+            <field name="background_color">#D6C2E5</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_strategy" model="ea.component">
+            <field name="background_color">#D2B7E1</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_business" model="ea.layer">
+            <field name="background_color">#87C9B5</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_org" model="ea.component">
+            <field name="background_color">#ACDDC0</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_cap" model="ea.component">
+            <field name="background_color">#C4E3D3</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_service" model="ea.component">
+            <field name="background_color">#B4E4CC</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_process" model="ea.component">
+            <field name="background_color">#CDEADD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_role" model="ea.component">
+            <field name="background_color">#A4DAC5</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_actor" model="ea.component">
+            <field name="background_color">#C1E2D6</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_pgroup" model="ea.component">
+            <field name="background_color">#A8E1CF</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_product" model="ea.component">
+            <field name="background_color">#C2E5DC</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_models" model="ea.component">
+            <field name="background_color">#B7E1D8</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_politics" model="ea.component">
+            <field name="background_color">#CEE8E4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_vchain" model="ea.component">
+            <field name="background_color">#A1DED6</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_vstream" model="ea.component">
+            <field name="background_color">#BFE3E0</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_business" model="ea.component">
+            <field name="background_color">#ACDDDB</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_application" model="ea.layer">
+            <field name="background_color">#879CC9</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_app" model="ea.component">
+            <field name="background_color">#ACC8DD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_app_ui" model="ea.component">
+            <field name="background_color">#C4D2E3</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_app_comp" model="ea.component">
+            <field name="background_color">#B4C3E4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_tii" model="ea.component">
+            <field name="background_color">#CDD2EA</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_app" model="ea.component">
+            <field name="background_color">#A4A7DA</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_data" model="ea.layer">
+            <field name="background_color">#87BCC9</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_dentity" model="ea.component">
+            <field name="background_color">#ACDDD9</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_vault" model="ea.component">
+            <field name="background_color">#C4E0E3</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_dattr" model="ea.component">
+            <field name="background_color">#B4D7E4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_data" model="ea.component">
+            <field name="background_color">#CDDCEA</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_technology" model="ea.layer">
+            <field name="background_color">#AEC987</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_tservice" model="ea.component">
+            <field name="background_color">#D6DDAC</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_tcomp" model="ea.component">
+            <field name="background_color">#DBE3C4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_hardware" model="ea.component">
+            <field name="background_color">#D0E4B4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_software" model="ea.component">
+            <field name="background_color">#DAEACD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_tech" model="ea.component">
+            <field name="background_color">#B5DAA4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_cx" model="ea.layer">
+            <field name="background_color">#C99E87</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_step" model="ea.component">
+            <field name="background_color">#DDAFAC</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_stage" model="ea.component">
+            <field name="background_color">#E3CAC4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_journey" model="ea.component">
+            <field name="background_color">#E4C2B4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_persona" model="ea.component">
+            <field name="background_color">#EAD8CD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_customer" model="ea.component">
+            <field name="background_color">#DABFA4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_bx" model="ea.component">
+            <field name="background_color">#E2D5C1</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="layer_security" model="ea.layer">
+            <field name="background_color">#C98787</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_sec_hw" model="ea.component">
+            <field name="background_color">#DDACB9</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_sec_sw" model="ea.component">
+            <field name="background_color">#E3C4C7</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_sec_svc" model="ea.component">
+            <field name="background_color">#E4B8B4</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+        <record id="comp_req_sec" model="ea.component">
+            <field name="background_color">#EAD5CD</field>
+            <field name="font_color">#1F2933</field>
+        </record>
+    </data>
+</odoo>
