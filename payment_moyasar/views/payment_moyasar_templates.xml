@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get">
+            <input t-foreach="url_params" t-as="param" type="hidden"
+                   t-att-name="param" t-att-value="url_params[param]"/>
+        </form>
+    </template>
+
+</odoo>

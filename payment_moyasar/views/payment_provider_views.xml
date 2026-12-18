@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Moyasar Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'moyasar'">
+                    <field name="moyasar_secret_key"
+                           password="True"
+                           required="code == 'moyasar' and state != 'disabled'"/>
+                    <field name="moyasar_publishable_key"/>
+                    <field name="moyasar_webhook_secret" password="True"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>

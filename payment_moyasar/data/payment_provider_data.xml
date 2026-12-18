@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="payment_provider_moyasar" model="payment.provider">
+        <field name="name">Moyasar</field>
+        <field name="code">moyasar</field>
+        <field name="module_id" ref="base.module_payment_moyasar"/>
+        <field name="redirect_form_view_id" ref="redirect_form"/>
+    </record>
+
+</odoo>
