@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ibe" model="ir.ui.view">
+        <field name="name">res.partner.form.ibe</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_ibe_idea_partner)d" type="action" class="oe_stat_button" icon="fa-lightbulb-o"
+                        invisible="ibe_idea_count == 0" groups="ibe_idea_bank.group_ibe_idea_user">
+                    <field name="ibe_idea_count" widget="statinfo" string="الأفكار"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="ملف المبتكر" name="ibe_profile" groups="ibe_idea_bank.group_ibe_idea_user">
+                    <group>
+                        <group string="البيانات الشخصية">
+                            <field name="ibe_member_type"/>
+                            <field name="ibe_gender"/>
+                            <field name="ibe_birthdate"/>
+                            <field name="ibe_nationality_id"/>
+                        </group>
+                        <group string="البيانات المهنية والعلمية">
+                            <field name="ibe_organization"/>
+                            <field name="ibe_job_title"/>
+                            <field name="ibe_education_level"/>
+                            <field name="ibe_specialization"/>
+                            <field name="ibe_experience_years"/>
+                            <field name="ibe_linkedin" widget="url"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="ibe_interests"/>
+                        <field name="ibe_bio"/>
+                        <field name="ibe_source"/>
+                        <field name="ibe_terms_accepted"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ibe_idea_partner" model="ir.actions.act_window">
+        <field name="name">أفكار المبتكر</field>
+        <field name="res_model">ibe.idea</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('partner_id', '=', active_id)]</field>
+        <field name="context">{'default_partner_id': active_id}</field>
+    </record>
+
+    <record id="view_ibe_innovator_list" model="ir.ui.view">
+        <field name="name">res.partner.ibe.innovator.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="ibe_member_type"/>
+                <field name="ibe_organization"/>
+                <field name="ibe_specialization"/>
+                <field name="country_id" optional="show"/>
+                <field name="city" optional="hide"/>
+                <field name="ibe_idea_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ibe_innovators" model="ir.actions.act_window">
+        <field name="name">المبتكرون</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ibe_member_type', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_ibe_innovator_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+        <field name="context">{'search_default_ibe_type': 1}</field>
+    </record>
+</odoo>

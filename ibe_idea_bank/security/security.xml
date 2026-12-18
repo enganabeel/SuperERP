@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_ibe_idea_bank" model="ir.module.category">
+        <field name="name">بنك الأفكار</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="group_ibe_idea_user" model="res.groups">
+        <field name="name">مراجع أفكار</field>
+        <field name="category_id" ref="module_category_ibe_idea_bank"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_ibe_idea_manager" model="res.groups">
+        <field name="name">مدير بنك الأفكار</field>
+        <field name="category_id" ref="module_category_ibe_idea_bank"/>
+        <field name="implied_ids" eval="[(4, ref('group_ibe_idea_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rule_ibe_idea_internal" model="ir.rule">
+        <field name="name">الأفكار: المراجعون يرون كل الأفكار</field>
+        <field name="model_id" ref="model_ibe_idea"/>
+        <field name="groups" eval="[(4, ref('group_ibe_idea_user'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_ibe_idea_portal" model="ir.rule">
+        <field name="name">الأفكار: صاحب الفكرة يرى أفكاره فقط</field>
+        <field name="model_id" ref="model_ibe_idea"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+    </record>
+</odoo>

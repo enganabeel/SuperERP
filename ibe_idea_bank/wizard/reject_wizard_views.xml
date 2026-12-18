@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ibe_idea_reject_wizard_form" model="ir.ui.view">
+        <field name="name">ibe.idea.reject.wizard.form</field>
+        <field name="model">ibe.idea.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="رفض الفكرة">
+                <group>
+                    <field name="idea_id" readonly="1"/>
+                    <field name="reason" placeholder="اكتب سبب الرفض بأسلوب مهذب، سيصل نصه لصاحب الفكرة..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="تأكيد الرفض" type="object" class="btn-danger" data-hotkey="q"/>
+                    <button string="إلغاء" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

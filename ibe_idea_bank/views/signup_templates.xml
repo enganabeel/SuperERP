@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="signup_ibe_fields" name="نموذج تسجيل المبتكر" inherit_id="auth_signup.signup">
+        <xpath expr="//div[hasclass('oe_login_buttons')]" position="before">
+            <div t-if="not token" class="ibe-signup mt-4">
+
+                <h5 class="ibe-sec"><i class="fa fa-user-circle-o"/> البيانات الشخصية</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="phone" class="form-label">رقم الجوال <span class="text-danger">*</span></label>
+                        <input type="tel" name="phone" id="phone" class="form-control" dir="ltr" placeholder="05XXXXXXXX"
+                               t-att-value="phone" required="required" pattern="[0-9+\s]{9,16}"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_gender" class="form-label">الجنس <span class="text-danger">*</span></label>
+                        <select name="ibe_gender" id="ibe_gender" class="form-select" required="required">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_genders" t-as="g">
+                                <option t-att-value="g[0]" t-att-selected="'selected' if ibe_gender == g[0] else None"><t t-esc="g[1]"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_birthdate" class="form-label">تاريخ الميلاد</label>
+                        <input type="date" name="ibe_birthdate" id="ibe_birthdate" class="form-control" t-att-value="ibe_birthdate"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_nationality_id" class="form-label">الجنسية <span class="text-danger">*</span></label>
+                        <select name="ibe_nationality_id" id="ibe_nationality_id" class="form-select" required="required">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_countries" t-as="c">
+                                <option t-att-value="c.id"
+                                        t-att-selected="'selected' if str(c.id) == str(ibe_nationality_id or (ibe_default_country and ibe_default_country.id) or '') else None">
+                                    <t t-esc="c.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="country_id" class="form-label">دولة الإقامة <span class="text-danger">*</span></label>
+                        <select name="country_id" id="country_id" class="form-select" required="required">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_countries" t-as="c">
+                                <option t-att-value="c.id"
+                                        t-att-selected="'selected' if str(c.id) == str(country_id or (ibe_default_country and ibe_default_country.id) or '') else None">
+                                    <t t-esc="c.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="city" class="form-label">المدينة <span class="text-danger">*</span></label>
+                        <input type="text" name="city" id="city" class="form-control" t-att-value="city" required="required"/>
+                    </div>
+                </div>
+
+                <h5 class="ibe-sec"><i class="fa fa-graduation-cap"/> البيانات العلمية والمهنية</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="ibe_member_type" class="form-label">صفة المبتكر <span class="text-danger">*</span></label>
+                        <select name="ibe_member_type" id="ibe_member_type" class="form-select" required="required">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_member_types" t-as="m">
+                                <option t-att-value="m[0]" t-att-selected="'selected' if ibe_member_type == m[0] else None"><t t-esc="m[1]"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_education_level" class="form-label">المؤهل العلمي <span class="text-danger">*</span></label>
+                        <select name="ibe_education_level" id="ibe_education_level" class="form-select" required="required">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_education_levels" t-as="e">
+                                <option t-att-value="e[0]" t-att-selected="'selected' if ibe_education_level == e[0] else None"><t t-esc="e[1]"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_specialization" class="form-label">التخصص <span class="text-danger">*</span></label>
+                        <input type="text" name="ibe_specialization" id="ibe_specialization" class="form-control"
+                               placeholder="مثال: الهندسة الحيوية" t-att-value="ibe_specialization" required="required"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_experience_years" class="form-label">سنوات الخبرة</label>
+                        <input type="number" min="0" max="60" name="ibe_experience_years" id="ibe_experience_years"
+                               class="form-control" t-att-value="ibe_experience_years"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_organization" class="form-label">الجهة (جامعة / مستشفى / شركة)</label>
+                        <input type="text" name="ibe_organization" id="ibe_organization" class="form-control" t-att-value="ibe_organization"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_job_title" class="form-label">المسمى الوظيفي / المرحلة الدراسية</label>
+                        <input type="text" name="ibe_job_title" id="ibe_job_title" class="form-control" t-att-value="ibe_job_title"/>
+                    </div>
+                    <div class="col-12">
+                        <label for="ibe_linkedin" class="form-label">رابط لينكدإن أو الملف المهني</label>
+                        <input type="url" name="ibe_linkedin" id="ibe_linkedin" class="form-control" dir="ltr"
+                               placeholder="https://linkedin.com/in/..." t-att-value="ibe_linkedin"/>
+                    </div>
+                </div>
+
+                <h5 class="ibe-sec"><i class="fa fa-lightbulb-o"/> عنك واهتماماتك</h5>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="ibe_interests" class="form-label">مجالات الاهتمام</label>
+                        <textarea name="ibe_interests" id="ibe_interests" rows="2" class="form-control"
+                                  placeholder="مثال: الأجهزة الطبية، الذكاء الاصطناعي في التشخيص..."><t t-esc="ibe_interests"/></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label for="ibe_bio" class="form-label">نبذة تعريفية مختصرة</label>
+                        <textarea name="ibe_bio" id="ibe_bio" rows="3" class="form-control"><t t-esc="ibe_bio"/></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ibe_source" class="form-label">كيف عرفت بالجمعية؟</label>
+                        <select name="ibe_source" id="ibe_source" class="form-select">
+                            <option value="">اختر...</option>
+                            <t t-foreach="ibe_sources" t-as="s">
+                                <option t-att-value="s[0]" t-att-selected="'selected' if ibe_source == s[0] else None"><t t-esc="s[1]"/></option>
+                            </t>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-check mt-4">
+                    <input type="checkbox" class="form-check-input" name="ibe_terms_accepted" id="ibe_terms_accepted"
+                           value="1" required="required"/>
+                    <label class="form-check-label" for="ibe_terms_accepted">
+                        أقرّ بصحة البيانات المدخلة، وأوافق على شروط استخدام بنك الأفكار وسياسة الخصوصية، وعلى تواصل الجمعية معي بخصوص أفكاري.
+                    </label>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

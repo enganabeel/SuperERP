@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== الكانبان ===================== -->
+    <record id="view_ibe_idea_kanban" model="ir.ui.view">
+        <field name="name">ibe.idea.kanban</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column" highlight_color="color"
+                    records_draggable="1" group_create="0" sample="1"
+                    quick_create_view="ibe_idea_bank.view_ibe_idea_quick_create">
+                <field name="color"/>
+                <field name="kanban_state"/>
+                <field name="stage_type"/>
+                <field name="channel"/>
+                <progressbar field="kanban_state" colors='{"done": "success", "blocked": "danger", "normal": "muted"}'/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <main class="ps-2 ps-md-0">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="priority" widget="priority"/>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <field name="code"/>
+                                <span t-if="record.channel.raw_value == 'portal'" class="badge text-bg-info ms-1">البوابة</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fa fa-user-o me-1 text-muted" title="صاحب الفكرة"/>
+                                <field name="partner_id"/>
+                            </div>
+                            <div t-if="record.category_id.raw_value" class="small text-muted mb-1">
+                                <i class="fa fa-folder-o me-1"/><field name="category_id"/>
+                            </div>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <div t-if="record.total_score.raw_value" class="mt-1">
+                                <span class="badge rounded-pill text-bg-primary">
+                                    التقييم: <field name="total_score" widget="integer"/>%
+                                </span>
+                            </div>
+                            <div t-if="record.deadline.raw_value" class="small mt-1 text-muted">
+                                <i class="fa fa-clock-o me-1"/><field name="deadline" widget="remaining_days"/>
+                            </div>
+                            <footer class="pt-2">
+                                <div class="d-flex align-items-center w-100">
+                                    <field name="activity_ids" widget="kanban_activity"/>
+                                    <span t-if="record.attachment_count.raw_value" class="ms-2 small text-muted">
+                                        <i class="fa fa-paperclip"/> <field name="attachment_count"/>
+                                    </span>
+                                    <div class="d-flex ms-auto align-items-center">
+                                        <field name="kanban_state" widget="state_selection" class="me-1"/>
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                    </div>
+                                </div>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_ibe_idea_quick_create" model="ir.ui.view">
+        <field name="name">ibe.idea.quick.create</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" placeholder="عنوان الفكرة"/>
+                    <field name="partner_id" placeholder="صاحب الفكرة"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== القائمة ===================== -->
+    <record id="view_ibe_idea_list" model="ir.ui.view">
+        <field name="name">ibe.idea.list</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" decoration-danger="kanban_state == 'blocked'" decoration-muted="stage_type in ('rejected', 'postponed')">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="category_id" optional="show"/>
+                <field name="idea_field" optional="hide"/>
+                <field name="maturity" optional="hide"/>
+                <field name="stage_id" widget="badge"/>
+                <field name="stage_type" column_invisible="1"/>
+                <field name="kanban_state" widget="state_selection" optional="show"/>
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="total_score" widget="progressbar" optional="show"/>
+                <field name="submission_date" optional="show"/>
+                <field name="channel" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ===================== النموذج ===================== -->
+    <record id="view_ibe_idea_form" model="ir.ui.view">
+        <field name="name">ibe.idea.form</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <form string="فكرة ابتكارية">
+                <header>
+                    <button name="action_start_review" string="بدء المراجعة" type="object" class="btn-primary"
+                            invisible="stage_type != 'new'"/>
+                    <button name="action_start_evaluation" string="بدء التقييم" type="object" class="btn-primary"
+                            invisible="stage_type not in ('review', 'needs_info')"/>
+                    <button name="action_needs_info" string="طلب استكمال بيانات" type="object"
+                            invisible="stage_type not in ('review', 'evaluation')"/>
+                    <button name="action_accept" string="قبول" type="object" class="btn-success"
+                            invisible="stage_type not in ('review', 'evaluation', 'postponed')"/>
+                    <button name="action_implement" string="بدء التنفيذ / الاحتضان" type="object" class="btn-primary"
+                            invisible="stage_type != 'accepted'"/>
+                    <button name="action_done" string="تم التنفيذ" type="object" class="btn-success"
+                            invisible="stage_type != 'implementing'"/>
+                    <button name="action_postpone" string="تأجيل" type="object"
+                            invisible="stage_type in ('done', 'rejected', 'postponed')"/>
+                    <button name="action_reject" string="رفض" type="object" class="btn-danger"
+                            invisible="stage_type in ('done', 'rejected')"/>
+                    <button name="action_contact_owner" string="مراسلة صاحب الفكرة" type="object" icon="fa-envelope"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="المرفقات"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="مرفوضة" bg_color="text-bg-danger" invisible="stage_type != 'rejected'"/>
+                    <widget name="web_ribbon" title="مقبولة" bg_color="text-bg-success" invisible="stage_type not in ('accepted', 'implementing', 'done')"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="code"/></span>
+                        <h1><field name="name" placeholder="عنوان الفكرة..."/></h1>
+                        <div class="d-flex align-items-center gap-3">
+                            <field name="priority" widget="priority"/>
+                            <field name="kanban_state" widget="state_selection"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"
+                                   placeholder="الوسوم"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="صاحب الفكرة">
+                            <field name="partner_id" widget="res_partner_many2one"/>
+                            <field name="partner_email" widget="email"/>
+                            <field name="partner_phone" widget="phone"/>
+                            <field name="partner_member_type"/>
+                            <field name="partner_organization"/>
+                        </group>
+                        <group string="المتابعة">
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="deadline"/>
+                            <field name="category_id" options="{'no_create': True}"/>
+                            <field name="submission_date"/>
+                            <field name="channel"/>
+                            <field name="stage_type" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="وصف الفكرة" name="description">
+                            <group>
+                                <group>
+                                    <field name="idea_field"/>
+                                    <field name="innovation_type"/>
+                                    <field name="maturity"/>
+                                    <field name="ip_status"/>
+                                </group>
+                                <group>
+                                    <field name="estimated_budget"/>
+                                    <field name="duration_months"/>
+                                    <field name="reference_links" widget="url"/>
+                                    <field name="allow_sharing"/>
+                                </group>
+                            </group>
+                            <group string="تفاصيل الفكرة">
+                                <field name="problem" colspan="2"/>
+                                <field name="solution" colspan="2"/>
+                                <field name="target_beneficiaries" colspan="2"/>
+                                <field name="expected_impact" colspan="2"/>
+                                <field name="resources_needed" colspan="2"/>
+                                <field name="team_members" colspan="2"/>
+                            </group>
+                        </page>
+                        <page string="التقييم الداخلي" name="evaluation" groups="ibe_idea_bank.group_ibe_idea_user">
+                            <group>
+                                <group string="معايير التقييم (من 0 إلى 5)">
+                                    <field name="score_novelty"/>
+                                    <field name="score_feasibility"/>
+                                    <field name="score_impact"/>
+                                    <field name="score_alignment"/>
+                                </group>
+                                <group string="النتيجة">
+                                    <field name="total_score" widget="progressbar"/>
+                                </group>
+                            </group>
+                            <group string="ملاحظات للمبتكر (تظهر له في البوابة)">
+                                <field name="portal_feedback" nolabel="1" colspan="2"
+                                       placeholder="اكتب ملاحظاتك التي ستظهر لصاحب الفكرة في بوابته..."/>
+                            </group>
+                            <group string="ملاحظات داخلية (لا تظهر للمبتكر)">
+                                <field name="evaluation_notes" nolabel="1" colspan="2"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ibe_idea_search" model="ir.ui.view">
+        <field name="name">ibe.idea.search</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <search string="الأفكار">
+                <field name="name" string="الفكرة" filter_domain="['|', '|', ('name', 'ilike', self), ('code', 'ilike', self), ('solution', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="category_id"/>
+                <field name="tag_ids"/>
+                <field name="stage_id"/>
+                <filter string="أفكاري (مراجعتي)" name="my_ideas" domain="[('user_id', '=', uid)]"/>
+                <filter string="غير مسندة" name="unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter string="من البوابة" name="portal" domain="[('channel', '=', 'portal')]"/>
+                <filter string="أولوية عالية" name="high_priority" domain="[('priority', 'in', ('2', '3'))]"/>
+                <filter string="معلّقة" name="blocked" domain="[('kanban_state', '=', 'blocked')]"/>
+                <filter string="متأخرة" name="late" domain="[('deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('stage_type', 'in', ('new', 'review', 'evaluation', 'needs_info'))]"/>
+                <separator/>
+                <filter string="مقبولة وما بعدها" name="accepted" domain="[('stage_type', 'in', ('accepted', 'implementing', 'done'))]"/>
+                <filter string="مرفوضة" name="rejected" domain="[('stage_type', '=', 'rejected')]"/>
+                <separator/>
+                <filter string="مؤرشفة" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter string="المرحلة" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="التصنيف" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="المجال" name="group_field" context="{'group_by': 'idea_field'}"/>
+                    <filter string="مستوى النضج" name="group_maturity" context="{'group_by': 'maturity'}"/>
+                    <filter string="المراجع" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="صاحب الفكرة" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="شهر التقديم" name="group_month" context="{'group_by': 'submission_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ibe_idea_pivot" model="ir.ui.view">
+        <field name="name">ibe.idea.pivot</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <pivot string="تحليل الأفكار" sample="1">
+                <field name="stage_id" type="row"/>
+                <field name="category_id" type="col"/>
+                <field name="total_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ibe_idea_graph" model="ir.ui.view">
+        <field name="name">ibe.idea.graph</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <graph string="الأفكار حسب المرحلة" type="bar" sample="1">
+                <field name="stage_id"/>
+                <field name="category_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ibe_idea_activity" model="ir.ui.view">
+        <field name="name">ibe.idea.activity</field>
+        <field name="model">ibe.idea</field>
+        <field name="arch" type="xml">
+            <activity string="الأفكار">
+                <templates>
+                    <div t-name="activity-box">
+                        <div>
+                            <field name="name" display="full"/>
+                            <div class="text-muted"><field name="partner_id"/></div>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="action_ibe_idea" model="ir.actions.act_window">
+        <field name="name">الأفكار الابتكارية</field>
+        <field name="res_model">ibe.idea</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,activity</field>
+        <field name="search_view_id" ref="view_ibe_idea_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">لا توجد أفكار بعد</p>
+            <p>ستظهر هنا الأفكار التي يقدمها المبتكرون من البوابة، ويمكنك أيضًا إضافة فكرة يدويًا.</p>
+        </field>
+    </record>
+
+    <!-- ===================== التهيئة ===================== -->
+    <record id="view_ibe_idea_stage_list" model="ir.ui.view">
+        <field name="name">ibe.idea.stage.list</field>
+        <field name="model">ibe.idea.stage</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="stage_type"/>
+                <field name="fold"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ibe_idea_stage" model="ir.actions.act_window">
+        <field name="name">مراحل الأفكار</field>
+        <field name="res_model">ibe.idea.stage</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_ibe_idea_category_list" model="ir.ui.view">
+        <field name="name">ibe.idea.category.list</field>
+        <field name="model">ibe.idea.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ibe_idea_category" model="ir.actions.act_window">
+        <field name="name">تصنيفات الأفكار</field>
+        <field name="res_model">ibe.idea.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_ibe_idea_tag_list" model="ir.ui.view">
+        <field name="name">ibe.idea.tag.list</field>
+        <field name="model">ibe.idea.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ibe_idea_tag" model="ir.actions.act_window">
+        <field name="name">وسوم الأفكار</field>
+        <field name="res_model">ibe.idea.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

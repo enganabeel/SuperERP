@@ -1,0 +1,31 @@
+{
+    'name': "بنك الأفكار الابتكارية",
+    'version': '18.0.1.0.0',
+    'category': 'Services/Innovation',
+    'summary': "استقبال الأفكار الابتكارية عبر البوابة وإدارتها داخليًا بمراحل كانبان والتواصل مع أصحابها",
+    'description': "تسجيل المبتكرين ببيانات تفصيلية، تقديم الأفكار ومتابعتها من بوابة العميل، وشاشة كانبان لإدارة الأفكار.",
+    'author': "IBE",
+    'depends': ['base', 'mail', 'portal', 'website', 'auth_signup'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/mail_data.xml',
+        'data/stage_data.xml',
+        'wizard/reject_wizard_views.xml',
+        'views/ibe_idea_views.xml',
+        'views/res_partner_views.xml',
+        'views/menus.xml',
+        'views/signup_templates.xml',
+        'views/portal_templates.xml',
+        'views/website_templates.xml',
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'ibe_idea_bank/static/src/css/ibe_ideas.css',
+        ],
+    },
+    'application': True,
+    'installable': True,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ibe_idea_root" name="بنك الأفكار" sequence="35"
+              web_icon="ibe_idea_bank,static/description/icon.png"
+              groups="ibe_idea_bank.group_ibe_idea_user"/>
+    <menuitem id="menu_ibe_idea_ideas" name="الأفكار" parent="menu_ibe_idea_root" action="action_ibe_idea" sequence="10"/>
+    <menuitem id="menu_ibe_idea_innovators" name="المبتكرون" parent="menu_ibe_idea_root" action="action_ibe_innovators" sequence="20"/>
+    <menuitem id="menu_ibe_idea_config" name="التهيئة" parent="menu_ibe_idea_root" sequence="90"
+              groups="ibe_idea_bank.group_ibe_idea_manager"/>
+    <menuitem id="menu_ibe_idea_stages" name="المراحل" parent="menu_ibe_idea_config" action="action_ibe_idea_stage" sequence="10"/>
+    <menuitem id="menu_ibe_idea_categories" name="التصنيفات" parent="menu_ibe_idea_config" action="action_ibe_idea_category" sequence="20"/>
+    <menuitem id="menu_ibe_idea_tags" name="الوسوم" parent="menu_ibe_idea_config" action="action_ibe_idea_tag" sequence="30"/>
+</odoo>

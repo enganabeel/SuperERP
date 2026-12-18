@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ideas_landing" name="بنك الأفكار الابتكارية">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'ideas'"/>
+            <div id="wrap" class="ibe-ideas-landing">
+                <section class="ibe-lp-hero">
+                    <div class="container text-center">
+                        <span class="ibe-lp-pill">بنك الأفكار الابتكارية</span>
+                        <h1>أفكارك الابتكارية تبدأ من هنا</h1>
+                        <p class="lead">شارك فكرتك في الهندسة الحيوية، وسنقوم بتقييمها واحتضانها وربطك بالشركاء والمختصين.</p>
+                        <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+                            <a t-if="is_public" href="/web/signup?redirect=/my/ideas/new" class="btn btn-lg btn-light">سجّل وقدّم فكرتك</a>
+                            <a t-if="is_public" href="/web/login?redirect=/my/ideas" class="btn btn-lg btn-outline-light">تسجيل الدخول</a>
+                            <a t-if="not is_public" href="/my/ideas/new" class="btn btn-lg btn-light">قدّم فكرة جديدة</a>
+                            <a t-if="not is_public" href="/my/ideas" class="btn btn-lg btn-outline-light">أفكاري</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="container py-5">
+                    <div class="row g-4 text-center">
+                        <div class="col-md-6">
+                            <div class="ibe-stat"><b t-esc="total_ideas"/><span>فكرة مقدّمة</span></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ibe-stat"><b t-esc="accepted_ideas"/><span>فكرة مقبولة أو قيد التنفيذ</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="container pb-5">
+                    <h2 class="text-center mb-4">كيف تعمل الرحلة؟</h2>
+                    <div class="row g-4">
+                        <div class="col-md-3"><div class="ibe-lp-step"><i class="fa fa-user-plus"/><h5>1. سجّل حسابك</h5><p>أنشئ حسابًا بياناته مفصّلة ليتعرّف الفريق على خبرتك.</p></div></div>
+                        <div class="col-md-3"><div class="ibe-lp-step"><i class="fa fa-lightbulb-o"/><h5>2. قدّم فكرتك</h5><p>عبّئ نموذج الفكرة وأرفق ما لديك من ملفات.</p></div></div>
+                        <div class="col-md-3"><div class="ibe-lp-step"><i class="fa fa-check-square-o"/><h5>3. التقييم</h5><p>يراجع فريق مختص فكرتك ويتواصل معك عند الحاجة.</p></div></div>
+                        <div class="col-md-3"><div class="ibe-lp-step"><i class="fa fa-rocket"/><h5>4. الاحتضان</h5><p>الأفكار المقبولة تنتقل إلى مرحلة الدعم والتنفيذ.</p></div></div>
+                    </div>
+                </section>
+
+                <section class="container pb-5" t-if="categories">
+                    <h2 class="text-center mb-4">مجالات الأفكار</h2>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span t-foreach="categories" t-as="c" class="ibe-lp-chip" t-esc="c.name"/>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

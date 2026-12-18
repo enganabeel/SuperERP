@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ibe_idea_user,ibe.idea user,model_ibe_idea,group_ibe_idea_user,1,1,1,0
+access_ibe_idea_manager,ibe.idea manager,model_ibe_idea,group_ibe_idea_manager,1,1,1,1
+access_ibe_idea_portal,ibe.idea portal,model_ibe_idea,base.group_portal,1,0,0,0
+access_ibe_idea_stage_user,ibe.idea.stage user,model_ibe_idea_stage,group_ibe_idea_user,1,0,0,0
+access_ibe_idea_stage_manager,ibe.idea.stage manager,model_ibe_idea_stage,group_ibe_idea_manager,1,1,1,1
+access_ibe_idea_stage_portal,ibe.idea.stage portal,model_ibe_idea_stage,base.group_portal,1,0,0,0
+access_ibe_idea_category_user,ibe.idea.category user,model_ibe_idea_category,group_ibe_idea_user,1,0,0,0
+access_ibe_idea_category_manager,ibe.idea.category manager,model_ibe_idea_category,group_ibe_idea_manager,1,1,1,1
+access_ibe_idea_category_portal,ibe.idea.category portal,model_ibe_idea_category,base.group_portal,1,0,0,0
+access_ibe_idea_tag_user,ibe.idea.tag user,model_ibe_idea_tag,group_ibe_idea_user,1,1,1,0
+access_ibe_idea_tag_manager,ibe.idea.tag manager,model_ibe_idea_tag,group_ibe_idea_manager,1,1,1,1
+access_ibe_idea_tag_portal,ibe.idea.tag portal,model_ibe_idea_tag,base.group_portal,1,0,0,0
+access_ibe_idea_reject_wizard,ibe.idea.reject.wizard,model_ibe_idea_reject_wizard,group_ibe_idea_user,1,1,1,1

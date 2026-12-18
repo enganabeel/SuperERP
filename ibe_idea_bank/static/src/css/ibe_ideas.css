@@ -1,0 +1,44 @@
+/* ===== بنك الأفكار - واجهة الموقع والبوابة ===== */
+:root{--ibe-navy:#1f143b;--ibe-dark:#130a29;--ibe-teal:#08b6ba;--ibe-purple:#6c42e2}
+
+/* نموذج التسجيل */
+.oe_website_login_container:has(.ibe-signup){max-width:880px !important;width:100%}
+.ibe-signup .ibe-sec,.ibe-portal .ibe-sec{display:flex;align-items:center;gap:.5rem;margin:1.75rem 0 1rem;padding-bottom:.5rem;border-bottom:2px solid rgba(108,66,226,.18);color:var(--ibe-navy);font-weight:700}
+.ibe-signup .ibe-sec i,.ibe-portal .ibe-sec i{color:var(--ibe-purple)}
+.ibe-signup .form-label{font-weight:600;font-size:.9rem}
+
+/* البوابة */
+.ibe-portal .ibe-box{background:#fff;border:1px solid rgba(31,20,59,.08);border-radius:16px;padding:1.5rem;box-shadow:0 6px 24px rgba(31,20,59,.05)}
+.ibe-portal .ibe-box h5{color:var(--ibe-navy);font-weight:700;margin-top:.5rem}
+.ibe-portal .ibe-box p{line-height:1.9}
+.ibe-idea-card{background:#fff;border:1px solid rgba(31,20,59,.08);border-radius:16px;padding:1.25rem;color:inherit;transition:.25s;box-shadow:0 4px 16px rgba(31,20,59,.04)}
+.ibe-idea-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(108,66,226,.18);border-color:rgba(108,66,226,.4);color:inherit}
+.ibe-idea-card h5{color:var(--ibe-navy);font-weight:700}
+.ibe-empty{padding:3rem 1rem;border:2px dashed rgba(108,66,226,.3);border-radius:18px;background:rgba(108,66,226,.04)}
+.ibe-empty i{color:var(--ibe-purple)}
+.ibe-hero-detail{background:linear-gradient(135deg,var(--ibe-dark),var(--ibe-purple));color:#fff;border-radius:18px;padding:1.5rem 1.75rem}
+.ibe-dl dt{font-size:.8rem;color:#777;font-weight:500;margin-top:.6rem}
+.ibe-dl dd{margin:0;font-weight:600;color:var(--ibe-navy)}
+
+/* مخطط المراحل */
+.ibe-steps{display:flex;gap:0;overflow-x:auto;padding:.5rem 0}
+.ibe-step{flex:1;min-width:92px;text-align:center;position:relative}
+.ibe-step::before{content:"";position:absolute;top:13px;right:-50%;width:100%;height:3px;background:#e3dff0;z-index:0}
+.ibe-step:first-child::before{display:none}
+.ibe-step .dot{width:28px;height:28px;border-radius:50%;background:#e3dff0;margin:0 auto .4rem;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
+.ibe-step .lbl{font-size:.78rem;color:#777}
+.ibe-step.done .dot{background:var(--ibe-teal)}
+.ibe-step.done::before,.ibe-step.current::before{background:var(--ibe-teal)}
+.ibe-step.current .dot{background:var(--ibe-purple);box-shadow:0 0 0 6px rgba(108,66,226,.2)}
+.ibe-step.current .lbl{color:var(--ibe-purple);font-weight:700}
+
+/* صفحة /ideas */
+.ibe-lp-hero{background:radial-gradient(circle at 20% 20%,rgba(8,182,186,.35),transparent 45%),linear-gradient(135deg,var(--ibe-dark),var(--ibe-navy) 55%,var(--ibe-purple));color:#fff;padding:6rem 0 5rem}
+.ibe-lp-hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);margin:1rem 0}
+.ibe-lp-pill{display:inline-block;padding:.35rem 1rem;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:.9rem}
+.ibe-stat{background:#fff;border-radius:18px;padding:1.75rem;box-shadow:0 10px 30px rgba(31,20,59,.08)}
+.ibe-stat b{display:block;font-size:2.6rem;color:var(--ibe-purple)}
+.ibe-lp-step{background:#fff;border-radius:18px;padding:1.5rem;height:100%;text-align:center;box-shadow:0 8px 26px rgba(31,20,59,.07);transition:.25s}
+.ibe-lp-step:hover{transform:translateY(-6px)}
+.ibe-lp-step i{font-size:2rem;color:var(--ibe-teal);margin-bottom:.75rem}
+.ibe-lp-chip{padding:.5rem 1.1rem;border-radius:999px;background:rgba(108,66,226,.1);color:var(--ibe-purple);font-weight:600}
