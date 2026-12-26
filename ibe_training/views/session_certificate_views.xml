@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_training_session_form" model="ir.ui.view">
+        <field name="name">ibe.training.session.form</field>
+        <field name="model">ibe.training.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_registrations" string="تحميل المسجَّلين" type="object" class="btn-primary"/>
+                    <button name="action_mark_all_present" string="تحضير الجميع" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="venue" placeholder="يُستخدم مكان الدورة إن تُرك فارغًا"/>
+                            <field name="online_url" widget="url"/>
+                            <field name="instructor"/>
+                            <field name="present_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="سجل الحضور">
+                            <field name="attendance_ids">
+                                <list editable="bottom">
+                                    <field name="registration_id" domain="[('course_id','=',parent.course_id),('state','=','confirmed')]"/>
+                                    <field name="partner_id"/>
+                                    <field name="present"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_training_session_list" model="ir.ui.view">
+        <field name="name">ibe.training.session.list</field>
+        <field name="model">ibe.training.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="course_id"/><field name="name"/><field name="date_start"/><field name="date_end"/>
+                <field name="display_venue"/><field name="present_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_training_session_calendar" model="ir.ui.view">
+        <field name="name">ibe.training.session.calendar</field>
+        <field name="model">ibe.training.session</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" date_stop="date_end" string="الجلسات" color="course_id" mode="month">
+                <field name="name"/><field name="course_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_training_session" model="ir.actions.act_window">
+        <field name="name">الجلسات والحضور</field>
+        <field name="res_model">ibe.training.session</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+    <record id="view_training_certificate_form" model="ir.ui.view">
+        <field name="name">ibe.training.certificate.form</field>
+        <field name="model">ibe.training.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" string="معاينة / طباعة" type="object" class="btn-primary"/>
+                    <button name="action_revoke" string="إلغاء الشهادة" type="object" invisible="state != 'valid'"/>
+                    <button name="action_restore" string="استعادة" type="object" invisible="state != 'revoked'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="registration_id"/>
+                            <field name="partner_id"/>
+                            <field name="course_id"/>
+                        </group>
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="hours"/>
+                            <field name="verify_code"/>
+                            <field name="verify_url" widget="url"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_training_certificate_list" model="ir.ui.view">
+        <field name="name">ibe.training.certificate.list</field>
+        <field name="model">ibe.training.certificate</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'revoked'">
+                <field name="name"/><field name="partner_id"/><field name="course_id"/>
+                <field name="issue_date"/><field name="hours"/><field name="verify_code"/><field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_training_certificate" model="ir.actions.act_window">
+        <field name="name">الشهادات</field>
+        <field name="res_model">ibe.training.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

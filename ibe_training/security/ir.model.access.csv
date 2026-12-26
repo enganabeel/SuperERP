@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_trn_course_user,course user,model_ibe_training_course,group_ibe_training_user,1,1,1,0
+access_trn_course_manager,course manager,model_ibe_training_course,group_ibe_training_manager,1,1,1,1
+access_trn_course_portal,course portal,model_ibe_training_course,base.group_portal,1,0,0,0
+access_trn_session_user,session user,model_ibe_training_session,group_ibe_training_user,1,1,1,1
+access_trn_session_portal,session portal,model_ibe_training_session,base.group_portal,1,0,0,0
+access_trn_att_user,attendance user,model_ibe_training_attendance,group_ibe_training_user,1,1,1,1
+access_trn_att_portal,attendance portal,model_ibe_training_attendance,base.group_portal,1,0,0,0
+access_trn_reg_user,registration user,model_ibe_training_registration,group_ibe_training_user,1,1,1,0
+access_trn_reg_manager,registration manager,model_ibe_training_registration,group_ibe_training_manager,1,1,1,1
+access_trn_reg_portal,registration portal,model_ibe_training_registration,base.group_portal,1,0,0,0
+access_trn_cert_user,certificate user,model_ibe_training_certificate,group_ibe_training_user,1,1,1,0
+access_trn_cert_manager,certificate manager,model_ibe_training_certificate,group_ibe_training_manager,1,1,1,1
+access_trn_cert_portal,certificate portal,model_ibe_training_certificate,base.group_portal,1,0,0,0

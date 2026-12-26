@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_training_registration_form" model="ir.ui.view">
+        <field name="name">ibe.training.registration.form</field>
+        <field name="model">ibe.training.registration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_payment" string="تأكيد السداد والتسجيل" type="object" class="btn-primary"
+                            invisible="state != 'pending' or not price"/>
+                    <button name="action_confirm_free" string="تأكيد التسجيل" type="object" class="btn-primary"
+                            invisible="state != 'pending' or price"/>
+                    <button name="action_issue_certificate" string="إصدار الشهادة" type="object"
+                            invisible="state != 'confirmed' or certificate_id"/>
+                    <button name="action_load_attendance" string="تحميل جلسات الحضور" type="object"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="إلغاء التسجيل" type="object" invisible="state == 'cancelled'"/>
+                    <button name="action_reset" string="إعادة للانتظار" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_certificate" type="object" class="oe_stat_button" icon="fa-certificate"
+                                invisible="not certificate_id" string="الشهادة"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="المتدرب والدورة">
+                            <field name="course_id"/>
+                            <field name="partner_id"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="السداد (يُدخل يدويًا)">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="price"/>
+                            <field name="payment_state"/>
+                            <field name="payment_method"/>
+                            <field name="payment_ref"/>
+                            <field name="payment_date"/>
+                            <field name="paid_amount"/>
+                        </group>
+                    </group>
+                    <group><field name="payment_note"/></group>
+                    <notebook>
+                        <page string="الحضور" name="att">
+                            <group>
+                                <field name="attended_count"/>
+                                <field name="attendance_rate" widget="progressbar"/>
+                            </group>
+                            <field name="attendance_ids">
+                                <list editable="bottom" create="0">
+                                    <field name="session_id"/>
+                                    <field name="present"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="بيانات السداد المعروضة للمتدرب" name="pinfo">
+                            <field name="payment_info" readonly="1"/>
+                            <field name="certificate_id" invisible="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_training_registration_list" model="ir.ui.view">
+        <field name="name">ibe.training.registration.list</field>
+        <field name="model">ibe.training.registration</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'" decoration-warning="state == 'pending'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="course_id"/>
+                <field name="price" sum="الإجمالي"/>
+                <field name="paid_amount" sum="المحصَّل"/>
+                <field name="payment_state" widget="badge" decoration-success="payment_state in ('paid','free')" decoration-warning="payment_state == 'unpaid'"/>
+                <field name="attendance_rate" widget="progressbar" optional="show"/>
+                <field name="certificate_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'" decoration-danger="state == 'cancelled'" decoration-warning="state == 'pending'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_training_registration_search" model="ir.ui.view">
+        <field name="name">ibe.training.registration.search</field>
+        <field name="model">ibe.training.registration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="course_id"/><field name="payment_ref"/>
+                <filter name="pending" string="بانتظار السداد" domain="[('state','=','pending')]"/>
+                <filter name="confirmed" string="مؤكدة" domain="[('state','=','confirmed')]"/>
+                <filter name="nocert" string="بلا شهادة" domain="[('state','=','confirmed'),('certificate_id','=',False)]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="g_course" string="الدورة" context="{'group_by':'course_id'}"/>
+                    <filter name="g_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="g_pay" string="السداد" context="{'group_by':'payment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_training_registration_pivot" model="ir.ui.view">
+        <field name="name">ibe.training.registration.pivot</field>
+        <field name="model">ibe.training.registration</field>
+        <field name="arch" type="xml">
+            <pivot><field name="course_id" type="row"/><field name="state" type="col"/><field name="paid_amount" type="measure"/></pivot>
+        </field>
+    </record>
+
+    <record id="action_training_registration" model="ir.actions.act_window">
+        <field name="name">التسجيلات</field>
+        <field name="res_model">ibe.training.registration</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+</odoo>

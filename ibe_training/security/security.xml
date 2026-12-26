@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_ibe_training" model="ir.module.category">
+        <field name="name">الدورات الحضورية</field>
+        <field name="sequence">41</field>
+    </record>
+    <record id="group_ibe_training_user" model="res.groups">
+        <field name="name">منسّق دورات</field>
+        <field name="category_id" ref="module_category_ibe_training"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_ibe_training_manager" model="res.groups">
+        <field name="name">مدير الدورات</field>
+        <field name="category_id" ref="module_category_ibe_training"/>
+        <field name="implied_ids" eval="[(4, ref('group_ibe_training_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rule_training_course_portal" model="ir.rule">
+        <field name="name">الدورات: المنشورة أو المسجَّل فيها</field>
+        <field name="model_id" ref="model_ibe_training_course"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        <field name="domain_force">['|', ('website_published', '=', True), ('registration_ids.partner_id', '=', user.partner_id.id)]</field>
+    </record>
+    <record id="rule_training_session_portal" model="ir.rule">
+        <field name="name">الجلسات: دورات المتدرب</field>
+        <field name="model_id" ref="model_ibe_training_session"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        <field name="domain_force">['|', ('course_id.website_published', '=', True), ('course_id.registration_ids.partner_id', '=', user.partner_id.id)]</field>
+    </record>
+    <record id="rule_training_registration_portal" model="ir.rule">
+        <field name="name">التسجيلات: تسجيلاتي</field>
+        <field name="model_id" ref="model_ibe_training_registration"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+    </record>
+    <record id="rule_training_attendance_portal" model="ir.rule">
+        <field name="name">الحضور: حضوري</field>
+        <field name="model_id" ref="model_ibe_training_attendance"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+    </record>
+    <record id="rule_training_certificate_portal" model="ir.rule">
+        <field name="name">الشهادات: شهاداتي</field>
+        <field name="model_id" ref="model_ibe_training_certificate"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+    </record>
+</odoo>

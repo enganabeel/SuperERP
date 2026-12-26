@@ -1,0 +1,54 @@
+.trn-wrap{direction:rtl;font-family:'Tajawal',sans-serif;color:#1f143b}
+.trn-hero{background:linear-gradient(135deg,#1f143b 0%,#3b2480 60%,#6c42e2 100%);color:#fff;border-radius:24px;padding:40px 36px;margin:24px 0;position:relative;overflow:hidden}
+.trn-hero h1{color:#fff;font-weight:800;margin:8px 0 6px}
+.trn-hero p{color:#e6defc;margin:0;max-width:640px}
+.trn-pill{display:inline-block;background:rgba(255,255,255,.16);border-radius:50px;padding:4px 14px;font-size:.85rem}
+.trn-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.trn-chip{padding:6px 16px;border-radius:50px;background:#f1edfc;color:#3b2480;text-decoration:none;font-weight:600}
+.trn-chip.on,.trn-chip:hover{background:#6c42e2;color:#fff}
+.trn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;margin-bottom:40px}
+.trn-card{background:#fff;border:1px solid #ece6fb;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(31,20,59,.06);transition:.2s}
+.trn-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(108,66,226,.16)}
+.trn-cover{height:150px;background:linear-gradient(135deg,#6c42e2,#08b6ba);background-size:cover;background-position:center;position:relative}
+.trn-cover .trn-badge{position:absolute;top:12px;right:12px}
+.trn-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.trn-body h3{font-size:1.15rem;font-weight:800;margin:0}
+.trn-meta{color:#5b5370;font-size:.9rem}
+.trn-meta i{color:#6c42e2;width:18px;text-align:center}
+.trn-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed #e4dcf8}
+.trn-price{font-weight:800;font-size:1.25rem;color:#6c42e2}
+.trn-badge{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.78rem;font-weight:700;background:#fff;color:#3b2480}
+.trn-badge.ok{background:#d9f7ee;color:#0a7a5a}.trn-badge.warn{background:#fff1d6;color:#9a6200}.trn-badge.bad{background:#ffe1e8;color:#b3153f}.trn-badge.info{background:#e3ecff;color:#2646b3}.trn-badge.mute{background:#eee;color:#555}
+.trn-btn{display:inline-block;background:linear-gradient(135deg,#6c42e2,#8a5cf0);color:#fff!important;border:0;border-radius:50px;padding:9px 22px;font-weight:700;text-decoration:none;cursor:pointer}
+.trn-btn:hover{filter:brightness(1.08)}
+.trn-btn.ghost{background:#f1edfc;color:#3b2480!important}
+.trn-btn.teal{background:linear-gradient(135deg,#08b6ba,#0dd3c8)}
+.trn-panel{background:#fff;border:1px solid #ece6fb;border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 6px 22px rgba(31,20,59,.05)}
+.trn-panel h2{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.trn-panel h2 i{color:#6c42e2;margin-left:8px}
+.trn-layout{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media(max-width:900px){.trn-layout{grid-template-columns:1fr}.trn-hero{padding:28px 20px}}
+.trn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.trn-stat{background:#fff;border:1px solid #ece6fb;border-radius:18px;padding:16px;text-align:center}
+.trn-stat b{display:block;font-size:1.8rem;color:#6c42e2}
+.trn-stat span{color:#5b5370;font-size:.9rem}
+.trn-table{width:100%;border-collapse:collapse}
+.trn-table th{background:#f6f3ff;color:#3b2480;font-weight:700;padding:10px;text-align:right;font-size:.9rem}
+.trn-table td{padding:10px;border-bottom:1px solid #f0ebfb;vertical-align:middle}
+.trn-pay{background:#fff8e6;border:1px dashed #f0b429;border-radius:16px;padding:16px;white-space:pre-line;line-height:1.9}
+.trn-cert-card{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #ece6fb;border-radius:20px;padding:18px;margin-bottom:14px}
+.trn-cert-card .ico{width:56px;height:56px;border-radius:16px;background:#e6f8f8;color:#08b6ba;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.trn-cert-card .info{flex:1}
+.trn-bar{height:8px;background:#eee8fb;border-radius:8px;overflow:hidden}.trn-bar i{display:block;height:100%;background:linear-gradient(90deg,#6c42e2,#08b6ba)}
+/* الشهادة */
+.cert-sheet{direction:rtl;font-family:'Tajawal',sans-serif;max-width:1000px;margin:24px auto;background:#fff;padding:14px;border-radius:18px;box-shadow:0 10px 40px rgba(31,20,59,.15)}
+.cert-inner{border:6px double #6c42e2;border-radius:10px;padding:48px 40px;text-align:center;position:relative;background:radial-gradient(circle at top left,#f4efff,#fff 40%)}
+.cert-inner:before{content:"";position:absolute;inset:10px;border:2px solid #08b6ba;border-radius:6px;pointer-events:none}
+.cert-org{color:#6c42e2;font-weight:800;letter-spacing:.5px}
+.cert-title{font-size:2.6rem;font-weight:800;color:#1f143b;margin:12px 0 4px}
+.cert-sub{color:#5b5370}
+.cert-name{font-size:2.3rem;font-weight:800;color:#08b6ba;margin:22px 0;border-bottom:2px dashed #cdbdf7;display:inline-block;padding:0 30px 8px}
+.cert-course{font-size:1.5rem;font-weight:700;color:#3b2480}
+.cert-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;color:#5b5370;font-size:.95rem}
+.cert-revoked{position:absolute;top:40%;left:15%;transform:rotate(-18deg);font-size:4rem;color:rgba(224,64,122,.35);font-weight:800;border:6px solid rgba(224,64,122,.35);padding:0 24px;border-radius:14px}
+@media print{header,footer,.o_header_standard,#wrapwrap>header,.no-print,.o_footer{display:none!important}.cert-sheet{box-shadow:none;margin:0;max-width:none}body{background:#fff!important}@page{size:A4 landscape;margin:10mm}}

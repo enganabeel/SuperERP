@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_training" model="ir.ui.view">
+        <field name="name">res.company.form.training</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="الدورات الحضورية" name="ibe_training">
+                    <group>
+                        <field name="ibe_training_min_attendance"/>
+                        <field name="ibe_training_payment_info" placeholder="اسم البنك، اسم الحساب، رقم الآيبان، طريقة إرسال إيصال التحويل..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_training_settings" model="ir.actions.server">
+        <field name="name">بيانات السداد وإعدادات الدورات</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = {'type': 'ir.actions.act_window', 'res_model': 'res.company', 'res_id': env.company.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}</field>
+    </record>
+</odoo>

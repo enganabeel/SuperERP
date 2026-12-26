@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_training_course_form" model="ir.ui.view">
+        <field name="name">ibe.training.course.form</field>
+        <field name="model">ibe.training.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" string="فتح التسجيل" type="object" class="btn-primary" invisible="state not in ('draft','closed')"/>
+                    <button name="action_close" string="إغلاق التسجيل" type="object" invisible="state != 'open'"/>
+                    <button name="action_issue_certificates" string="إصدار الشهادات" type="object" invisible="state == 'draft' or not certificate_enabled"/>
+                    <button name="action_done" string="إنهاء الدورة" type="object" invisible="state not in ('open','closed')"/>
+                    <button name="action_cancel" string="إلغاء" type="object" invisible="state in ('cancel','done')"/>
+                    <button name="action_draft" string="إعادة لمسودة" type="object" invisible="state not in ('cancel',)"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,closed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sessions" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="session_count" widget="statinfo" string="الجلسات"/>
+                        </button>
+                        <button name="action_view_registrations" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="registration_count" widget="statinfo" string="المسجَّلون"/>
+                        </button>
+                        <button name="action_view_certificates" type="object" class="oe_stat_button" icon="fa-certificate">
+                            <field name="certificate_count" widget="statinfo" string="الشهادات"/>
+                        </button>
+                        <button name="website_publish_button" type="object" class="oe_stat_button" icon="fa-globe">
+                            <field name="website_published" widget="website_publish_button"/>
+                        </button>
+                    </div>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="مثال: ورشة تصميم الأجهزة الطبية"/></h1>
+                        <h3><field name="code" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="بيانات الدورة">
+                            <field name="mode"/>
+                            <field name="instructor"/>
+                            <field name="venue"/>
+                            <field name="online_url" widget="url" invisible="mode == 'in_person'"/>
+                            <field name="subtitle"/>
+                        </group>
+                        <group string="المقاعد والسعر">
+                            <field name="price"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="seats_max"/>
+                            <field name="seats_taken"/>
+                            <field name="seats_available"/>
+                            <field name="paid_total"/>
+                            <field name="can_book" invisible="1"/>
+                        </group>
+                        <group string="الشهادات">
+                            <field name="certificate_enabled"/>
+                            <field name="cert_hours" invisible="not certificate_enabled"/>
+                            <field name="min_attendance" invisible="not certificate_enabled"/>
+                        </group>
+                        <group string="التواريخ (من الجلسات)">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="الجلسات" name="sessions">
+                            <field name="session_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="venue" optional="show"/>
+                                    <field name="online_url" optional="show"/>
+                                    <field name="instructor" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الوصف" name="desc">
+                            <group><field name="description"/></group>
+                            <group><field name="objectives"/></group>
+                        </page>
+                        <page string="بيانات السداد" name="payment">
+                            <p class="text-muted">تظهر للمتدرب بعد الحجز. إن تُركت فارغة تُستخدم البيانات العامة من إعدادات الشركة. تُدخل المدفوعات يدويًا من شاشة التسجيل.</p>
+                            <field name="payment_instructions" placeholder="البنك، اسم الحساب، الآيبان، وطريقة إرسال الإيصال..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_training_course_list" model="ir.ui.view">
+        <field name="name">ibe.training.course.list</field>
+        <field name="model">ibe.training.course</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('done','cancel')" decoration-success="state == 'open'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="mode"/>
+                <field name="instructor" optional="show"/>
+                <field name="date_start"/>
+                <field name="price" sum="الإجمالي"/>
+                <field name="seats_max"/>
+                <field name="seats_taken"/>
+                <field name="seats_available"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-info="state == 'closed'" decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_training_course_kanban" model="ir.ui.view">
+        <field name="name">ibe.training.course.kanban</field>
+        <field name="model">ibe.training.course</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="0">
+                <field name="state"/><field name="seats_taken"/><field name="seats_max"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div class="text-muted"><field name="code"/> · <field name="mode"/></div>
+                        <div class="mt-1"><i class="fa fa-calendar"/> <field name="date_start"/></div>
+                        <div><i class="fa fa-user"/> <field name="instructor"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><i class="fa fa-users"/> <field name="seats_taken"/> / <field name="seats_max"/></span>
+                            <b><field name="price"/></b>
+                        </div>
+                        <field name="currency_id" invisible="1"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_training_course_search" model="ir.ui.view">
+        <field name="name">ibe.training.course.search</field>
+        <field name="model">ibe.training.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="code"/><field name="instructor"/>
+                <filter name="open" string="التسجيل مفتوح" domain="[('state','=','open')]"/>
+                <filter name="upcoming" string="القادمة" domain="[('date_start','>=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="g_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="g_mode" string="النمط" context="{'group_by':'mode'}"/>
+                    <filter name="g_month" string="شهر البدء" context="{'group_by':'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_training_course" model="ir.actions.act_window">
+        <field name="name">الدورات</field>
+        <field name="res_model">ibe.training.course</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- بطاقات الصفحة الرئيسية للبوابة -->
+    <template id="portal_my_home_trainings" name="بوابة: الدورات والشهادات" inherit_id="portal.portal_my_home" priority="31">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/ibe_training/static/src/img/trainings.svg'"/>
+                <t t-set="title">دوراتي الحضورية</t>
+                <t t-set="text">حجوزاتك ومواعيد الجلسات وروابط الدورات الأونلاين</t>
+                <t t-set="url" t-value="'/my/trainings'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/ibe_training/static/src/img/certificates.svg'"/>
+                <t t-set="title">شهاداتي</t>
+                <t t-set="text">استعرض شهادات الدورات التي أتممتها واطبعها</t>
+                <t t-set="url" t-value="'/my/certificates'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- ===== قائمة دوراتي ===== -->
+    <template id="portal_my_trainings" name="بوابة: دوراتي الحضورية">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <div class="trn-wrap">
+                <section class="trn-hero" style="margin-top:0">
+                    <span class="trn-pill"><i class="fa fa-graduation-cap"/> دوراتي الحضورية</span>
+                    <h1>حجوزاتي ومواعيد جلساتي</h1>
+                    <p>تابع حالة حجزك والسداد، وموعد الجلسة القادمة ورابط الدورة الأونلاين بعد تأكيد التسجيل.</p>
+                    <a href="/trainings" class="trn-btn mt-3" style="background:#fff;color:#3b2480!important">تصفّح الدورات المتاحة</a>
+                </section>
+                <div class="trn-stats">
+                    <div class="trn-stat"><b t-esc="stats['total']"/><span>إجمالي حجوزاتي</span></div>
+                    <div class="trn-stat"><b t-esc="stats['confirmed']"/><span>مؤكدة</span></div>
+                    <div class="trn-stat"><b t-esc="stats['pending']"/><span>بانتظار السداد</span></div>
+                    <div class="trn-stat"><b t-esc="stats['certs']"/><span>شهاداتي</span></div>
+                </div>
+
+                <div class="trn-panel" t-if="upcoming">
+                    <h2><i class="fa fa-calendar-check-o"/> الجلسات القادمة</h2>
+                    <table class="trn-table">
+                        <thead><tr><th>الدورة</th><th>الجلسة</th><th>الموعد</th><th>المكان / الرابط</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="upcoming" t-as="s">
+                                <td t-esc="s.course_id.name"/>
+                                <td t-esc="s.name"/>
+                                <td><span t-field="s.date_start"/></td>
+                                <td>
+                                    <t t-if="s.display_venue"><i class="fa fa-map-marker"/> <t t-esc="s.display_venue"/></t>
+                                    <a t-if="s.display_url" t-att-href="s.display_url" target="_blank" class="trn-btn teal ms-2" style="padding:4px 14px"><i class="fa fa-video-camera"/> انضم</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="trn-panel">
+                    <h2><i class="fa fa-list"/> حجوزاتي</h2>
+                    <p t-if="not regs" class="text-muted mb-0">لا توجد حجوزات بعد. <a href="/trainings">تصفّح الدورات</a></p>
+                    <table class="trn-table" t-if="regs">
+                        <thead><tr><th>رقم الحجز</th><th>الدورة</th><th>الجلسة القادمة</th><th>السداد</th><th>الحالة</th><th/></tr></thead>
+                        <tbody>
+                            <tr t-foreach="regs" t-as="r">
+                                <td t-esc="r.name"/>
+                                <td><b t-esc="r.course_id.name"/></td>
+                                <td><span t-if="r.next_session_id" t-field="r.next_session_id.date_start"/><span t-else="">—</span></td>
+                                <td>
+                                    <span t-if="r.payment_state == 'paid'" class="trn-badge ok">مسدد</span>
+                                    <span t-elif="r.payment_state == 'free'" class="trn-badge info">مجانية</span>
+                                    <span t-else="" class="trn-badge warn">غير مسدد</span>
+                                </td>
+                                <td>
+                                    <span t-if="r.state == 'confirmed'" class="trn-badge ok">مؤكد</span>
+                                    <span t-elif="r.state == 'pending'" class="trn-badge warn">بانتظار السداد</span>
+                                    <span t-else="" class="trn-badge bad">ملغى</span>
+                                </td>
+                                <td><a t-attf-href="/my/trainings/#{r.id}" class="trn-btn ghost" style="padding:5px 16px">التفاصيل</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===== تفاصيل حجز ===== -->
+    <template id="portal_my_training" name="بوابة: تفاصيل حجز دورة">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <div class="trn-wrap">
+                <section class="trn-hero" style="margin-top:0">
+                    <span class="trn-pill"><t t-esc="reg.name"/></span>
+                    <h1 t-esc="course.name"/>
+                    <p>
+                        <span t-if="reg.state == 'confirmed'" class="trn-badge ok">مؤكد</span>
+                        <span t-elif="reg.state == 'pending'" class="trn-badge warn">بانتظار السداد</span>
+                        <span t-else="" class="trn-badge bad">ملغى</span>
+                    </p>
+                </section>
+                <div class="alert alert-success" t-if="is_new">تم استلام حجزك بنجاح<t t-if="reg.state == 'pending'">، يرجى السداد وفق البيانات أدناه ليُؤكَّد مقعدك</t>.</div>
+
+                <div class="trn-layout">
+                    <div>
+                        <div class="trn-panel" t-if="reg.state == 'pending' and reg.price">
+                            <h2><i class="fa fa-credit-card"/> بيانات السداد</h2>
+                            <p>المبلغ المستحق: <b class="trn-price"><span t-field="reg.price" t-options='{"widget":"monetary","display_currency":reg.currency_id}'/></b></p>
+                            <div class="trn-pay" t-if="reg.payment_info" t-esc="reg.payment_info"/>
+                            <p class="text-muted mt-2 mb-0">اذكر رقم الحجز <b t-esc="reg.name"/> عند التحويل، وأرسل الإيصال للجمعية. يُؤكَّد حجزك بعد اعتماد الدفعة.</p>
+                        </div>
+                        <div class="trn-panel" t-if="reg.payment_state == 'paid'">
+                            <h2><i class="fa fa-check-circle"/> السداد</h2>
+                            <table class="trn-table">
+                                <tr><th>المبلغ</th><td><span t-field="reg.paid_amount" t-options='{"widget":"monetary","display_currency":reg.currency_id}'/></td></tr>
+                                <tr t-if="reg.payment_date"><th>التاريخ</th><td t-field="reg.payment_date"/></tr>
+                                <tr t-if="reg.payment_ref"><th>المرجع</th><td t-esc="reg.payment_ref"/></tr>
+                            </table>
+                        </div>
+                        <div class="trn-panel">
+                            <h2><i class="fa fa-calendar"/> الجلسات ومواعيدها</h2>
+                            <table class="trn-table">
+                                <thead><tr><th>#</th><th>الجلسة</th><th>الموعد</th><th>المكان / الرابط</th><th>الحضور</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="course.session_ids" t-as="s">
+                                        <td t-esc="s_index + 1"/>
+                                        <td t-esc="s.name"/>
+                                        <td><span t-field="s.date_start"/> ← <span t-field="s.date_end" t-options='{"widget":"time"}'/></td>
+                                        <td>
+                                            <t t-if="s.display_venue"><i class="fa fa-map-marker"/> <t t-esc="s.display_venue"/></t>
+                                            <t t-if="s.display_url">
+                                                <a t-if="reg.state == 'confirmed'" t-att-href="s.display_url" target="_blank" class="trn-btn teal ms-2" style="padding:4px 14px"><i class="fa fa-video-camera"/> رابط الجلسة</a>
+                                                <span t-else="" class="text-muted ms-2">يظهر الرابط بعد تأكيد التسجيل</span>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <t t-if="s.id in att">
+                                                <span t-if="att[s.id]" class="trn-badge ok">حاضر</span>
+                                                <span t-elif="s.date_end &lt; datetime.datetime.utcnow()" class="trn-badge bad">غائب</span>
+                                                <span t-else="" class="trn-badge mute">—</span>
+                                            </t>
+                                            <span t-else="" class="trn-badge mute">—</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <aside>
+                        <div class="trn-panel">
+                            <h2><i class="fa fa-bar-chart"/> حضوري</h2>
+                            <div class="trn-bar"><i t-attf-style="width:#{int(reg.attendance_rate)}%"/></div>
+                            <p class="trn-meta mt-2 mb-0"><b t-esc="reg.attended_count"/> من <t t-esc="len(course.session_ids)"/> جلسة · <t t-esc="int(reg.attendance_rate)"/>%</p>
+                        </div>
+                        <div class="trn-panel" t-if="course.certificate_enabled">
+                            <h2><i class="fa fa-certificate"/> الشهادة</h2>
+                            <t t-if="reg.certificate_id and reg.certificate_id.state == 'valid'">
+                                <a t-attf-href="/my/certificates/#{reg.certificate_id.id}" class="trn-btn w-100 text-center">عرض الشهادة</a>
+                            </t>
+                            <p t-else="" class="trn-meta mb-0">تُصدر الشهادة بعد إتمام الدورة وبلوغ نسبة حضور <b t-esc="int(course.min_attendance)"/>% على الأقل.</p>
+                        </div>
+                        <div class="trn-panel">
+                            <h2><i class="fa fa-info-circle"/> معلومات الدورة</h2>
+                            <ul class="list-unstyled trn-meta mb-0">
+                                <li><i class="fa fa-user"/> <t t-esc="course.instructor or '—'"/></li>
+                                <li t-if="course.venue"><i class="fa fa-map-marker"/> <t t-esc="course.venue"/></li>
+                                <li><a t-attf-href="/trainings/#{course.id}">صفحة الدورة</a></li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+                <a href="/my/trainings" class="trn-btn ghost mb-4">← العودة لدوراتي</a>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===== شهاداتي ===== -->
+    <template id="portal_my_certificates" name="بوابة: شهاداتي">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <div class="trn-wrap">
+                <section class="trn-hero" style="margin-top:0">
+                    <span class="trn-pill"><i class="fa fa-certificate"/> شهاداتي</span>
+                    <h1>الشهادات الصادرة لك</h1>
+                    <p>استعرض شهاداتك، اطبعها أو احفظها PDF، وشارك رمز التحقق مع الجهات التي تطلب إثباتها.</p>
+                </section>
+                <div class="trn-panel text-center text-muted" t-if="not certs">لا توجد شهادات بعد. تُصدر الشهادة بعد إتمام الدورة بنسبة الحضور المطلوبة.</div>
+                <div class="trn-cert-card" t-foreach="certs" t-as="c">
+                    <div class="ico"><i class="fa fa-certificate"/></div>
+                    <div class="info">
+                        <b t-esc="c.course_id.name"/>
+                        <div class="trn-meta">
+                            <t t-esc="c.name"/> · <span t-field="c.issue_date"/> · <t t-esc="'%g' % c.hours"/> ساعة
+                            <span t-if="c.state == 'revoked'" class="trn-badge bad">ملغاة</span>
+                        </div>
+                        <div class="trn-meta">رمز التحقق: <b t-esc="c.verify_code"/></div>
+                    </div>
+                    <a t-attf-href="/my/certificates/#{c.id}" class="trn-btn" target="_blank">عرض / طباعة</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

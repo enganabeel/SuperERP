@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_training_root" name="الدورات الحضورية" sequence="36"
+              web_icon="ibe_training,static/description/icon.png" groups="ibe_training.group_ibe_training_user"/>
+    <menuitem id="menu_training_courses" name="الدورات" parent="menu_training_root" action="action_training_course" sequence="10"/>
+    <menuitem id="menu_training_registrations" name="التسجيلات والسداد" parent="menu_training_root" action="action_training_registration" sequence="20"/>
+    <menuitem id="menu_training_sessions" name="الجلسات والحضور" parent="menu_training_root" action="action_training_session" sequence="30"/>
+    <menuitem id="menu_training_certificates" name="الشهادات" parent="menu_training_root" action="action_training_certificate" sequence="40"/>
+    <menuitem id="menu_training_config" name="التهيئة" parent="menu_training_root" sequence="90" groups="ibe_training.group_ibe_training_manager"/>
+    <menuitem id="menu_training_settings" name="بيانات السداد والإعدادات" parent="menu_training_config" action="action_training_settings" sequence="10"/>
+</odoo>

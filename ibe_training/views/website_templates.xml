@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_trainings_site" model="website.menu">
+        <field name="name">الدورات الحضورية</field>
+        <field name="url">/trainings</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" eval="42"/>
+    </record>
+
+    <!-- ===== قائمة الدورات ===== -->
+    <template id="trainings_page" name="الدورات الحضورية">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure container trn-wrap">
+                <section class="trn-hero">
+                    <span class="trn-pill"><i class="fa fa-graduation-cap"/> التدريب والتأهيل</span>
+                    <h1>الدورات الحضورية وورش العمل</h1>
+                    <p>دورات متخصصة في الابتكار والهندسة الحيوية يقدّمها خبراء، احجز مقعدك إلكترونيًا واستلم شهادتك من بوابتك.</p>
+                </section>
+                <div class="trn-chips">
+                    <a href="/trainings" t-attf-class="trn-chip #{'' if mode else 'on'}">الكل</a>
+                    <a href="/trainings?mode=in_person" t-attf-class="trn-chip #{'on' if mode == 'in_person' else ''}">حضورية</a>
+                    <a href="/trainings?mode=online" t-attf-class="trn-chip #{'on' if mode == 'online' else ''}">عن بُعد</a>
+                    <a href="/trainings?mode=hybrid" t-attf-class="trn-chip #{'on' if mode == 'hybrid' else ''}">مدمجة</a>
+                </div>
+                <div t-if="not courses" class="trn-panel text-center text-muted">لا توجد دورات منشورة حاليًا، تابعنا قريبًا.</div>
+                <div class="trn-grid">
+                    <t t-foreach="courses" t-as="c">
+                        <article class="trn-card">
+                            <div class="trn-cover" t-attf-style="#{'background-image:url(/web/image/ibe.training.course/%s/image/640x360)' % c.id if c.image else ''}">
+                                <span t-attf-class="trn-badge #{'ok' if c.can_book else 'mute'}">
+                                    <t t-if="c.can_book">التسجيل مفتوح</t>
+                                    <t t-elif="c.state == 'done'">منتهية</t>
+                                    <t t-elif="c.seats_max and c.seats_available == 0">اكتملت المقاعد</t>
+                                    <t t-else="">التسجيل مغلق</t>
+                                </span>
+                            </div>
+                            <div class="trn-body">
+                                <h3><a t-attf-href="/trainings/#{c.id}" class="text-reset text-decoration-none" t-field="c.name"/></h3>
+                                <div class="trn-meta" t-if="c.subtitle" t-esc="c.subtitle"/>
+                                <div class="trn-meta"><i class="fa fa-calendar"/> <span t-if="c.date_start" t-field="c.date_start" t-options='{"widget":"date"}'/><span t-else="">يُحدد لاحقًا</span></div>
+                                <div class="trn-meta"><i class="fa fa-map-marker"/>
+                                    <t t-if="c.mode == 'online'">عن بُعد</t><t t-else="" t-esc="c.venue or '—'"/></div>
+                                <div class="trn-meta"><i class="fa fa-users"/> <t t-esc="c.seats_available"/> مقعد متاح من <t t-esc="c.seats_max"/></div>
+                                <div class="trn-foot">
+                                    <span class="trn-price"><t t-if="c.price" t-out="c.price" t-options='{"widget":"monetary","display_currency":c.currency_id}'/><t t-else="">مجانية</t></span>
+                                    <a t-attf-href="/trainings/#{c.id}" class="trn-btn">
+                                        <t t-if="my_regs.get(c.id)">حجزي</t><t t-else="">التفاصيل والحجز</t>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===== تفاصيل الدورة وصفحة الحجز ===== -->
+    <template id="training_detail_page" name="تفاصيل دورة حضورية">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure container trn-wrap">
+                <section class="trn-hero">
+                    <span class="trn-pill">
+                        <t t-if="course.mode == 'in_person'"><i class="fa fa-building-o"/> حضورية</t>
+                        <t t-elif="course.mode == 'online'"><i class="fa fa-video-camera"/> عن بُعد</t>
+                        <t t-else=""><i class="fa fa-exchange"/> مدمجة</t>
+                    </span>
+                    <h1 t-field="course.name"/>
+                    <p t-if="course.subtitle" t-esc="course.subtitle"/>
+                </section>
+                <div class="alert alert-warning" t-if="error == 'full'">عذرًا، اكتملت مقاعد هذه الدورة أو أُغلق التسجيل فيها.</div>
+                <div class="trn-layout">
+                    <div>
+                        <div class="trn-panel" t-if="course.description">
+                            <h2><i class="fa fa-info-circle"/> عن الدورة</h2>
+                            <div t-field="course.description"/>
+                        </div>
+                        <div class="trn-panel" t-if="course.objectives">
+                            <h2><i class="fa fa-bullseye"/> أهداف الدورة</h2>
+                            <div t-field="course.objectives"/>
+                        </div>
+                        <div class="trn-panel">
+                            <h2><i class="fa fa-calendar"/> مواعيد الجلسات</h2>
+                            <table class="trn-table">
+                                <thead><tr><th>#</th><th>الجلسة</th><th>الموعد</th><th>المكان</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="course.session_ids" t-as="s">
+                                        <td t-esc="s_index + 1"/>
+                                        <td t-esc="s.name"/>
+                                        <td><span t-field="s.date_start"/> ← <span t-field="s.date_end" t-options='{"widget":"time"}'/></td>
+                                        <td><t t-if="s.display_venue" t-esc="s.display_venue"/><t t-elif="course.mode != 'in_person'">عن بُعد</t></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <aside class="trn-panel">
+                        <h2><i class="fa fa-ticket"/> الحجز</h2>
+                        <div class="trn-price mb-2"><t t-if="course.price" t-out="course.price" t-options='{"widget":"monetary","display_currency":course.currency_id}'/><t t-else="">مجانية</t></div>
+                        <ul class="list-unstyled trn-meta">
+                            <li><i class="fa fa-user"/> المدرّب: <t t-esc="course.instructor or '—'"/></li>
+                            <li t-if="course.mode != 'online'"><i class="fa fa-map-marker"/> <t t-esc="course.venue or '—'"/></li>
+                            <li><i class="fa fa-users"/> المقاعد المتاحة: <b t-esc="course.seats_available"/> من <t t-esc="course.seats_max"/></li>
+                            <li t-if="course.certificate_enabled"><i class="fa fa-certificate"/> شهادة <t t-esc="'%g' % course.cert_hours"/> ساعة</li>
+                        </ul>
+                        <t t-if="reg">
+                            <div class="alert alert-success">أنت مسجَّل في هذه الدورة (<t t-esc="reg.name"/>).</div>
+                            <a t-attf-href="/my/trainings/#{reg.id}" class="trn-btn w-100 text-center">عرض حجزي</a>
+                        </t>
+                        <t t-elif="not course.can_book">
+                            <div class="alert alert-secondary mb-0">التسجيل غير متاح حاليًا.</div>
+                        </t>
+                        <t t-elif="request.env.user._is_public()">
+                            <p class="text-muted">سجّل الدخول أو أنشئ حسابًا لإتمام الحجز.</p>
+                            <a t-attf-href="/web/login?redirect=/trainings/#{course.id}" class="trn-btn w-100 text-center mb-2">تسجيل الدخول للحجز</a>
+                            <a t-attf-href="/web/signup?redirect=/trainings/#{course.id}" class="trn-btn ghost w-100 text-center">إنشاء حساب جديد</a>
+                        </t>
+                        <t t-else="">
+                            <form t-attf-action="/trainings/#{course.id}/book" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="trn-btn w-100">احجز مقعدك الآن</button>
+                            </form>
+                            <p class="trn-meta mt-2 mb-0" t-if="course.price">بعد الحجز ستظهر لك بيانات السداد، ويُؤكَّد مقعدك عند اعتماد الدفعة.</p>
+                        </t>
+                    </aside>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===== التحقق من الشهادة ===== -->
+    <template id="certificate_verify_page" name="التحقق من شهادة">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure container trn-wrap" style="max-width:720px">
+                <section class="trn-hero">
+                    <span class="trn-pill"><i class="fa fa-shield"/> التحقق من الشهادات</span>
+                    <h1>التحقق من صحة شهادة</h1>
+                    <p>أدخل رمز التحقق المطبوع على الشهادة للتأكد من صحتها.</p>
+                </section>
+                <form action="/certificate/verify" method="get" class="trn-panel d-flex gap-2">
+                    <input type="text" name="code" class="form-control" placeholder="رمز التحقق" t-att-value="code"/>
+                    <button class="trn-btn" type="submit">تحقق</button>
+                </form>
+                <t t-if="code">
+                    <div t-if="cert and cert.state == 'valid'" class="trn-panel" style="border-color:#0a7a5a">
+                        <h2 style="color:#0a7a5a"><i class="fa fa-check-circle"/> شهادة صحيحة</h2>
+                        <table class="trn-table">
+                            <tr><th>رقم الشهادة</th><td t-esc="cert.name"/></tr>
+                            <tr><th>الاسم</th><td t-esc="cert.partner_id.name"/></tr>
+                            <tr><th>الدورة</th><td t-esc="cert.course_id.name"/></tr>
+                            <tr><th>الساعات</th><td t-esc="'%g' % cert.hours"/></tr>
+                            <tr><th>تاريخ الإصدار</th><td t-field="cert.issue_date"/></tr>
+                        </table>
+                    </div>
+                    <div t-elif="cert" class="trn-panel" style="border-color:#b3153f"><h2 style="color:#b3153f"><i class="fa fa-ban"/> هذه الشهادة ملغاة</h2></div>
+                    <div t-else="" class="trn-panel" style="border-color:#b3153f"><h2 style="color:#b3153f"><i class="fa fa-times-circle"/> لا توجد شهادة بهذا الرمز</h2></div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===== الشهادة (طباعة) ===== -->
+    <template id="certificate_print_page" name="شهادة">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <div id="wrap" class="container">
+                <div class="no-print text-center mt-3">
+                    <button class="trn-btn" onclick="window.print()"><i class="fa fa-print"/> طباعة / حفظ PDF</button>
+                    <a href="/my/certificates" class="trn-btn ghost">شهاداتي</a>
+                </div>
+                <div class="cert-sheet">
+                    <div class="cert-inner">
+                        <div class="cert-revoked" t-if="cert.state == 'revoked'">ملغاة</div>
+                        <div class="cert-org">جمعية ابتكارات في الهندسة الحيوية</div>
+                        <div class="cert-title">شهادة إتمام دورة</div>
+                        <div class="cert-sub">تشهد الجمعية بأن</div>
+                        <div class="cert-name" t-esc="cert.partner_id.name"/>
+                        <div class="cert-sub">قد أتمّ بنجاح متطلبات دورة</div>
+                        <div class="cert-course" t-esc="cert.course_id.name"/>
+                        <div class="cert-sub mt-2">بمدة <b t-esc="'%g' % cert.hours"/> ساعة تدريبية</div>
+                        <div class="cert-meta">
+                            <div>
+                                <div>رقم الشهادة: <b t-esc="cert.name"/></div>
+                                <div>تاريخ الإصدار: <span t-field="cert.issue_date"/></div>
+                                <div>رمز التحقق: <b t-esc="cert.verify_code"/></div>
+                            </div>
+                            <div class="text-center">
+                                <img t-attf-src="/report/barcode/?barcode_type=QR&amp;value=#{cert.verify_url}&amp;width=110&amp;height=110" width="110" height="110" alt="QR"/>
+                                <div style="font-size:.8rem">امسح للتحقق</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
